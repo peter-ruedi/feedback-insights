@@ -106,7 +106,7 @@ body { margin: 0; }
 .match-bar { width: 56px; height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
 .match-bar span { display: block; height: 100%; background: var(--accent); }
 .comment-id { margin-left: auto; font-variant-numeric: tabular-nums; }
-.comment-body { display: block; margin: 0; white-space: pre-line; }
+.comment-body { overflow-wrap: anywhere; display: block; margin: 0; white-space: pre-line; }
 
 /* Long comments: preview + "Show more"; when open, full text then "Show less". */
 details.long { display: flex; flex-direction: column; }

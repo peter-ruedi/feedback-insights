@@ -5,7 +5,7 @@ const LONG = 280; // characters shown before "Show more"
 function Stars({ rating }: { rating: number | null }) {
   if (rating === null) return null;
   return (
-    <span className="stars" aria-label={`${rating} out of 5 stars`}>
+      <span className="stars" role="img" aria-label={`${rating} out of 5 stars`}>
       {"★".repeat(rating)}
       <span className="stars-off">{"★".repeat(5 - rating)}</span>
     </span>
