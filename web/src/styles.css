@@ -1,0 +1,131 @@
+:root {
+  --bg: #faf9f6;
+  --surface: #ffffff;
+  --text: #1f1e1b;
+  --muted: #6b6860;
+  --border: #e4e1d9;
+  --accent: #0f6e56;
+  --accent-soft: #e1f5ee;
+  --on-accent: #ffffff;
+  --star: #d4a017;
+  --error: #a32d2d;
+  --radius: 10px;
+  color-scheme: light dark;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.55;
+  color: var(--text);
+  background: var(--bg);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #18181a;
+    --surface: #222225;
+    --text: #ecebe6;
+    --muted: #a19f97;
+    --border: #36363a;
+    --accent: #5dcaa5;
+    --accent-soft: #10362c;
+    --on-accent: #04342c;
+    --error: #f09595;
+  }
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+.page { max-width: 760px; margin: 0 auto; padding: 48px 20px 32px; }
+
+.masthead h1 { margin: 0 0 4px; font-size: 1.9rem; font-weight: 650; letter-spacing: -0.01em; }
+.masthead p { margin: 0 0 28px; color: var(--muted); }
+
+/* ---- question form ---- */
+.ask { display: flex; gap: 8px; align-items: center; }
+.ask input {
+  flex: 1; min-width: 0; padding: 12px 14px; font: inherit;
+  color: var(--text); background: var(--surface);
+  border: 1px solid var(--border); border-radius: var(--radius);
+}
+.ask input:focus, .ask select:focus, button:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 1px;
+}
+.k { display: flex; gap: 6px; align-items: center; color: var(--muted); font-size: 0.9rem; }
+.k select {
+  font: inherit; padding: 10px 6px; color: var(--text); background: var(--surface);
+  border: 1px solid var(--border); border-radius: var(--radius);
+}
+.ask button[type="submit"] {
+  padding: 12px 20px; font: inherit; font-weight: 600; cursor: pointer;
+  color: var(--on-accent); background: var(--accent); border: 0; border-radius: var(--radius);
+}
+.ask button[disabled] { opacity: 0.6; cursor: progress; }
+
+.examples { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 28px; }
+.examples button {
+  padding: 6px 12px; font: inherit; font-size: 0.85rem; cursor: pointer;
+  color: var(--muted); background: transparent;
+  border: 1px solid var(--border); border-radius: 999px;
+}
+.examples button:hover:not([disabled]) { color: var(--accent); border-color: var(--accent); }
+
+.error { color: var(--error); }
+.hint { color: var(--muted); font-size: 0.9rem; margin: 0 0 14px; }
+
+/* ---- results ---- */
+.results[aria-busy="true"] { opacity: 0.55; transition: opacity 0.15s; }
+.results h2 {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+  font-size: 1.05rem; font-weight: 650; margin: 28px 0 10px;
+}
+.count { color: var(--muted); font-size: 0.85rem; font-weight: 400; }
+
+.themes, .comments, .theme-comments { display: grid; gap: 10px; }
+
+.theme {
+  padding: 16px 18px; background: var(--accent-soft);
+  border: 1px solid var(--border); border-radius: var(--radius);
+}
+.theme h3 { margin: 0 0 4px; font-size: 1rem; }
+.theme p { margin: 0 0 8px; }
+.theme summary { cursor: pointer; color: var(--accent); font-size: 0.9rem; }
+.theme-comments { margin-top: 10px; }
+
+.comment {
+  padding: 14px 16px; background: var(--surface);
+  border: 1px solid var(--border); border-radius: var(--radius);
+}
+.comment-meta {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+  font-size: 0.8rem; color: var(--muted); margin-bottom: 6px;
+}
+.rank { font-weight: 650; color: var(--text); }
+.stars { color: var(--star); letter-spacing: 1px; }
+.stars-off { color: var(--border); }
+.match { display: inline-flex; align-items: center; gap: 6px; }
+.match-bar { width: 56px; height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+.match-bar span { display: block; height: 100%; background: var(--accent); }
+.comment-id { margin-left: auto; font-variant-numeric: tabular-nums; }
+.comment-body { display: block; margin: 0; white-space: pre-line; }
+
+/* Long comments: preview + "Show more"; when open, full text then "Show less". */
+details.long { display: flex; flex-direction: column; }
+details.long > summary { list-style: none; cursor: pointer; }
+details.long > summary::-webkit-details-marker { display: none; }
+details.long[open] > summary { order: 2; }
+details.long[open] .preview { display: none; }
+.more { display: inline-block; margin-top: 4px; color: var(--accent); font-size: 0.85rem; }
+.more::after { content: "Show more"; }
+details.long[open] .more::after { content: "Show less"; }
+
+footer {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+  margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--border);
+  color: var(--muted); font-size: 0.85rem;
+}
+footer a { color: var(--accent); }
+
+@media (max-width: 560px) {
+  .ask { flex-wrap: wrap; }
+  .ask input { flex-basis: 100%; }
+}
