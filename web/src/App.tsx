@@ -17,6 +17,7 @@ export default function App() {
   const [result, setResult] = useState<AskResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [slow, setSlow] = useState(false); // request taking long: the free API host is waking up
   const inFlight = useRef<AbortController | null>(null);
 
   async function run(q: string) {
@@ -30,7 +31,9 @@ export default function App() {
     inFlight.current = controller;
 
     setLoading(true);
+    setSlow(false);
     setError(null);
+    const slowTimer = setTimeout(() => setSlow(true), 4000);
     try {
       setResult(await ask(text, k, controller.signal));
     } catch (err) {
@@ -38,7 +41,11 @@ export default function App() {
       setError(err instanceof Error ? err.message : 'Something went wrong.');
       setResult(null);
     } finally {
-      if (inFlight.current === controller) setLoading(false);
+      clearTimeout(slowTimer);
+      if (inFlight.current === controller) {
+        setLoading(false);
+        setSlow(false);
+      }
     }
   }
 
@@ -104,6 +111,14 @@ export default function App() {
           </button>
         ))}
       </div>
+
+      {loading && slow && (
+        <p className="hint" role="status">
+          Waking up the server. The free host sleeps when nobody has used it for
+          a while, so the first question can take up to a minute. Later ones are
+          quick.
+        </p>
+      )}
 
       {error && (
         <p className="error" role="alert">

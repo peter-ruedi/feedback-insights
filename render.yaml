@@ -1,0 +1,40 @@
+# Render Blueprint: the API and the web page, both on Render's free plan.
+# The database lives on Neon (free, doesn't expire); paste its connection
+# string into DATABASE_URL in the Render dashboard.
+#
+# Deploy: Render dashboard -> New -> Blueprint -> pick this repo -> Apply.
+# Values marked `sync: false` are asked for during the first Apply.
+
+services:
+  # ---- FastAPI backend --------------------------------------------------
+  - type: web
+    name: feedback-insights-api
+    runtime: python
+    plan: free
+    # Install the app, then download the embedding model at build time so
+    # it is already on disk when the server starts (faster wake-up).
+    buildCommand: >-
+      pip install . &&
+      python -c "from feedback_insights.embeddings import get_model; get_model()"
+    startCommand: uvicorn feedback_insights.api:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: DATABASE_URL # Neon connection string, with ?sslmode=require
+        sync: false
+      - key: ALLOWED_ORIGINS # the web page's URL, e.g. https://feedback-insights.onrender.com
+        sync: false
+      - key: EMBEDDING_CACHE_DIR # inside the app folder, so the build-time download is kept
+        value: /opt/render/project/src/.model_cache
+
+  # ---- React page (static, no sleeping) ----------------------------------
+  - type: web
+    name: feedback-insights
+    runtime: static
+    rootDir: web
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_URL # the API's URL, e.g. https://feedback-insights-api.onrender.com
+        sync: false

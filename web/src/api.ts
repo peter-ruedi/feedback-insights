@@ -19,9 +19,10 @@ export async function ask(
     });
   } catch (err) {
     if (err instanceof DOMException && err.name === 'AbortError') throw err;
-    throw new Error("Can't reach the API. Is it running on port 8001?", {
-      cause: err,
-    });
+    throw new Error(
+      "Can't reach the API. Check your connection and try again; locally, make sure `make api` is running.",
+      { cause: err },
+    );
   }
 
   if (!res.ok) {
