@@ -5,3 +5,5 @@ __pycache__/
 .pytest_cache/
 data/*.csv
 .model_cache/
+
+/.vscode/settings.json

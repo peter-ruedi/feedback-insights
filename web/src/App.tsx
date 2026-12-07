@@ -1,4 +1,4 @@
-import { useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type SubmitEvent } from 'react';
 import { ask } from './api';
 import { CommentCard } from './components/CommentCard';
 import { ThemeCard } from './components/ThemeCard';
@@ -17,8 +17,24 @@ export default function App() {
   const [result, setResult] = useState<AskResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
-  const [slow, setSlow] = useState(false); // request taking long: the free API host is waking up
+  const [waited, setWaited] = useState(0); // seconds the current request has taken
+  const [requestId, setRequestId] = useState(0); // restarts the counter for each new question
   const inFlight = useRef<AbortController | null>(null);
+
+ // While a request is running, count the seconds. Date.now() stays inside the
+  // effect (not render), as the React Compiler lint rules require.
+  useEffect(() => {
+    if (!loading) return;
+    const start = Date.now();
+    const tick = setInterval(
+      () => setWaited(Math.round((Date.now() - start) / 1000)),
+      1000,
+    );
+    return () => clearInterval(tick);
+  }, [loading, requestId]);
+
+  // After 4 s the free API host is probably waking up: show the banner.
+  const slow = loading && waited >= 4;
 
   async function run(q: string) {
     const text = q.trim();
@@ -31,9 +47,9 @@ export default function App() {
     inFlight.current = controller;
 
     setLoading(true);
-    setSlow(false);
+    setWaited(0);
+    setRequestId((n) => n + 1);
     setError(null);
-    const slowTimer = setTimeout(() => setSlow(true), 4000);
     try {
       setResult(await ask(text, k, controller.signal));
     } catch (err) {
@@ -41,15 +57,11 @@ export default function App() {
       setError(err instanceof Error ? err.message : 'Something went wrong.');
       setResult(null);
     } finally {
-      clearTimeout(slowTimer);
-      if (inFlight.current === controller) {
-        setLoading(false);
-        setSlow(false);
-      }
+      if (inFlight.current === controller) setLoading(false);
     }
   }
 
-  function onSubmit(e: FormEvent) {
+  function onSubmit(e: SubmitEvent) {
     e.preventDefault();
     run(question);
   }
@@ -112,12 +124,19 @@ export default function App() {
         ))}
       </div>
 
-      {loading && slow && (
-        <p className="hint" role="status">
-          Waking up the server. The free host sleeps when nobody has used it for
-          a while, so the first question can take up to a minute. Later ones are
-          quick.
-        </p>
+      {slow && (
+        <div className="waking" role="status">
+          <span className="spinner" aria-hidden="true" />
+          <div>
+            <strong>
+              Waking up the server… <span aria-hidden="true">{waited}s</span>
+            </strong>
+            <p>
+              The free host sleeps when nobody has used it for a while, so the
+              first question can take up to a minute. Later ones are quick.
+            </p>
+          </div>
+        </div>
       )}
 
       {error && (
