@@ -15,6 +15,10 @@ EMBEDDING_MODEL = os.environ.get(
 )
 EMBEDDING_DIM = 384  # must match vector(384) in db/init.sql
 
+# Where fastembed keeps the downloaded model. Unset = fastembed's default.
+# On a server, point it inside the app folder so the model survives restarts.
+EMBEDDING_CACHE_DIR = os.environ.get("EMBEDDING_CACHE_DIR") or None
+
 # Optional. Without a key, /ask returns the most relevant comments and no summaries;
 # Claude Desktop/Code can still write themes through the MCP server on your plan.
 ANTHROPIC_API_KEY = os.environ.get("ANTHROPIC_API_KEY") or None
