@@ -1,13 +1,13 @@
-import type { Comment } from "../types";
+import type { Comment } from '../types';
 
 const LONG = 280; // characters shown before "Show more"
 
 function Stars({ rating }: { rating: number | null }) {
   if (rating === null) return null;
   return (
-      <span className="stars" role="img" aria-label={`${rating} out of 5 stars`}>
-      {"★".repeat(rating)}
-      <span className="stars-off">{"★".repeat(5 - rating)}</span>
+    <span className="stars" role="img" aria-label={`${rating} out of 5 stars`}>
+      {'★'.repeat(rating)}
+      <span className="stars-off">{'★'.repeat(5 - rating)}</span>
     </span>
   );
 }
@@ -15,11 +15,17 @@ function Stars({ rating }: { rating: number | null }) {
 // Cut at the last space before the limit, so the preview doesn't end mid-word.
 function preview(text: string): string {
   const cut = text.slice(0, LONG);
-  const space = cut.lastIndexOf(" ");
+  const space = cut.lastIndexOf(' ');
   return (space > LONG * 0.6 ? cut.slice(0, space) : cut).trimEnd();
 }
 
-export function CommentCard({ comment, rank }: { comment: Comment; rank?: number }) {
+export function CommentCard({
+  comment,
+  rank,
+}: {
+  comment: Comment;
+  rank?: number;
+}) {
   const pct = Math.max(0, Math.round(comment.similarity * 100));
   const long = comment.body.length > LONG;
 
@@ -28,7 +34,10 @@ export function CommentCard({ comment, rank }: { comment: Comment; rank?: number
       <header className="comment-meta">
         {rank !== undefined && <span className="rank">#{rank}</span>}
         <Stars rating={comment.rating} />
-        <span className="match" title="How close in meaning this comment is to your question">
+        <span
+          className="match"
+          title="How close in meaning this comment is to your question"
+        >
           <span className="match-bar">
             <span style={{ width: `${pct}%` }} />
           </span>
@@ -40,7 +49,9 @@ export function CommentCard({ comment, rank }: { comment: Comment; rank?: number
       {long ? (
         <details className="long">
           <summary>
-            <span className="comment-body preview">{preview(comment.body)}…</span>
+            <span className="comment-body preview">
+              {preview(comment.body)}…
+            </span>
             <span className="more" />
           </summary>
           <p className="comment-body">{comment.body}</p>

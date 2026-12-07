@@ -16,7 +16,7 @@ dependencies = [
 
 [project.optional-dependencies]
 fetch = ["datasets>=2.19"]
-dev = ["pytest>=8.0", "httpx>=0.27"]
+dev = ["pytest>=8.0", "httpx>=0.27", "ruff>=0.6"]
 
 [tool.setuptools.packages.find]
 include = ["feedback_insights*"]
@@ -24,3 +24,6 @@ include = ["feedback_insights*"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]  # so tests can import setup/
+
+[tool.ruff.format]
+quote-style = "single"

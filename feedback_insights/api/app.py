@@ -12,23 +12,27 @@ import time
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 
 from .. import config
 from ..models.api import AskRequest, AskResponse, CommentOut, ThemeOut
 from ..models.feedback import Answer
 
-log = logging.getLogger("feedback_insights")
-logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+log = logging.getLogger('feedback_insights')
+logging.basicConfig(level=logging.INFO, format='%(asctime)s %(levelname)s %(message)s')
 
 
 # ---- dependencies (swapped for fakes in tests) ---------------------------
+
 
 class Deps:
     """What the endpoint needs. Real versions are created at startup."""
 
     def __init__(self, search_fn, summarize_fn=None):
-        self.search_fn = search_fn          # (question, k) -> list[Hit]
-        self.summarize_fn = summarize_fn    # (question, hits) -> Answer, or None = summaries off
+        self.search_fn = search_fn  # (question, k) -> list[Hit]
+        self.summarize_fn = (
+            summarize_fn  # (question, hits) -> Answer, or None = summaries off
+        )
 
 
 def real_deps() -> Deps:
@@ -43,7 +47,9 @@ def real_deps() -> Deps:
             return search(conn, question, k)
 
     if not config.ANTHROPIC_API_KEY:
-        log.info("No ANTHROPIC_API_KEY: /ask returns comments only (no Claude summaries)")
+        log.info(
+            'No ANTHROPIC_API_KEY: /ask returns comments only (no Claude summaries)'
+        )
         return Deps(search_fn)
 
     import anthropic
@@ -55,13 +61,17 @@ def real_deps() -> Deps:
     def summarize_fn(question, hits):
         return summarize(client, config.CLAUDE_MODEL, question, hits)
 
-    log.info("Claude summaries on, model=%s", config.CLAUDE_MODEL)
+    log.info('Claude summaries on, model=%s', config.CLAUDE_MODEL)
     return Deps(search_fn, summarize_fn)
 
 
 def to_out(hit) -> CommentOut:
-    return CommentOut(id=hit.id, body=hit.body, rating=hit.rating,
-                      similarity=round(1 - hit.distance, 3))
+    return CommentOut(
+        id=hit.id,
+        body=hit.body,
+        rating=hit.rating,
+        similarity=round(1 - hit.distance, 3),
+    )
 
 
 def create_app(deps_factory=real_deps) -> FastAPI:
@@ -70,13 +80,23 @@ def create_app(deps_factory=real_deps) -> FastAPI:
         app.state.deps = deps_factory()
         yield
 
-    app = FastAPI(title="Feedback Insights", lifespan=lifespan)
+    app = FastAPI(title='Feedback Insights', lifespan=lifespan)
 
-    @app.get("/health")
+    # The deployed page lives on another domain than the API, so the browser
+    # needs permission (CORS) to call it. Only the listed pages get it.
+    if config.ALLOWED_ORIGINS:
+        app.add_middleware(
+            CORSMiddleware,
+            allow_origins=config.ALLOWED_ORIGINS,
+            allow_methods=['GET', 'POST'],
+            allow_headers=['Content-Type'],
+        )
+
+    @app.get('/health')
     def health():
-        return {"status": "ok"}
+        return {'status': 'ok'}
 
-    @app.post("/ask", response_model=AskResponse)
+    @app.post('/ask', response_model=AskResponse)
     def ask(req: AskRequest):
         deps: Deps = app.state.deps
         t0 = time.perf_counter()
@@ -89,12 +109,22 @@ def create_app(deps_factory=real_deps) -> FastAPI:
             try:
                 answer = deps.summarize_fn(req.question, hits)
             except Exception as exc:  # e.g. bad API key, rate limit, network
-                log.exception("summarize failed")
-                raise HTTPException(status_code=502, detail=f"LLM call failed: {type(exc).__name__}")
+                log.exception('summarize failed')
+                raise HTTPException(
+                    status_code=502, detail=f'LLM call failed: {type(exc).__name__}'
+                )
 
-        usage = {**answer.usage, "search_ms": search_ms, "retrieved": len(hits),
-                 "total_ms": round((time.perf_counter() - t0) * 1000)}
-        log.info("ask question=%r %s", req.question, " ".join(f"{k}={v}" for k, v in usage.items()))
+        usage = {
+            **answer.usage,
+            'search_ms': search_ms,
+            'retrieved': len(hits),
+            'total_ms': round((time.perf_counter() - t0) * 1000),
+        }
+        log.info(
+            'ask question=%r %s',
+            req.question,
+            ' '.join(f'{k}={v}' for k, v in usage.items()),
+        )
 
         return AskResponse(
             question=req.question,
@@ -103,7 +133,11 @@ def create_app(deps_factory=real_deps) -> FastAPI:
             note=answer.note,
             usage=usage,
             themes=[
-                ThemeOut(title=t.title, summary=t.summary, comments=[to_out(c) for c in t.comments])
+                ThemeOut(
+                    title=t.title,
+                    summary=t.summary,
+                    comments=[to_out(c) for c in t.comments],
+                )
                 for t in answer.themes
             ],
         )

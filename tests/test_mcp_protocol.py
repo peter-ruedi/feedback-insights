@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-pytest.importorskip("mcp")
+pytest.importorskip('mcp')
 from mcp import ClientSession, StdioServerParameters  # noqa: E402
 from mcp.client.stdio import stdio_client  # noqa: E402
 
@@ -23,8 +23,8 @@ SESSION_TIMEOUT_S = 30
 async def _session_run(fn, server_script, timeout):
     params = StdioServerParameters(
         command=sys.executable,
-        args=[str(ROOT / "tests" / server_script)],
-        env={**os.environ, "PYTHONPATH": str(ROOT)},
+        args=[str(ROOT / 'tests' / server_script)],
+        env={**os.environ, 'PYTHONPATH': str(ROOT)},
     )
     async with asyncio.timeout(timeout):
         async with stdio_client(params) as (read, write):
@@ -33,7 +33,7 @@ async def _session_run(fn, server_script, timeout):
                 return await fn(session)
 
 
-def run(fn, server_script="fake_mcp_server.py", timeout=SESSION_TIMEOUT_S):
+def run(fn, server_script='fake_mcp_server.py', timeout=SESSION_TIMEOUT_S):
     return asyncio.run(_session_run(fn, server_script, timeout))
 
 
@@ -44,37 +44,37 @@ def test_lists_tools_and_prompt():
         return tools, prompts
 
     tools, prompts = run(check)
-    assert tools == {"search_feedback", "feedback_stats"}
-    assert prompts == {"analyze_feedback"}
+    assert tools == {'search_feedback', 'feedback_stats'}
+    assert prompts == {'analyze_feedback'}
 
 
 def test_search_feedback_over_the_protocol():
     async def call(s):
-        return await s.call_tool("search_feedback", {"question": "prices?", "k": 1})
+        return await s.call_tool('search_feedback', {'question': 'prices?', 'k': 1})
 
     result = run(call)
     assert not result.is_error
-    assert result.structured_content["comments"] == [
-        {"id": 1, "text": "Way too expensive.", "rating": 2, "similarity": 0.8}
+    assert result.structured_content['comments'] == [
+        {'id': 1, 'text': 'Way too expensive.', 'rating': 2, 'similarity': 0.8}
     ]
 
 
 def test_prompt_has_no_arguments():
     async def get(s):
         listed = (await s.list_prompts()).prompts
-        msg = (await s.get_prompt("analyze_feedback", {})).messages[0]
+        msg = (await s.get_prompt('analyze_feedback', {})).messages[0]
         return listed, msg
 
     listed, msg = run(get)
     assert not listed[0].arguments
-    assert "search_feedback" in msg.content.text
+    assert 'search_feedback' in msg.content.text
 
 
 def test_silent_server_fails_fast_instead_of_hanging():
     async def never_reached(s):
-        raise AssertionError("initialize() should not have succeeded")
+        raise AssertionError('initialize() should not have succeeded')
 
     start = time.monotonic()
     with pytest.raises(TimeoutError):
-        run(never_reached, server_script="silent_mcp_server.py", timeout=2)
+        run(never_reached, server_script='silent_mcp_server.py', timeout=2)
     assert time.monotonic() - start < 15  # bounded, including cleanup of the child

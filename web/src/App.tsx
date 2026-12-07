@@ -1,18 +1,18 @@
-import { useRef, useState, type FormEvent } from "react";
-import { ask } from "./api";
-import { CommentCard } from "./components/CommentCard";
-import { ThemeCard } from "./components/ThemeCard";
-import type { AskResponse } from "./types";
+import { useRef, useState, type FormEvent } from 'react';
+import { ask } from './api';
+import { CommentCard } from './components/CommentCard';
+import { ThemeCard } from './components/ThemeCard';
+import type { AskResponse } from './types';
 
 const EXAMPLES = [
-  "What do people say about prices?",
-  "Is the staff friendly?",
-  "Complaints about waiting times",
-  "What do people love about the food?",
+  'What do people say about prices?',
+  'Is the staff friendly?',
+  'Complaints about waiting times',
+  'What do people love about the food?',
 ];
 
 export default function App() {
-  const [question, setQuestion] = useState("");
+  const [question, setQuestion] = useState('');
   const [k, setK] = useState(10);
   const [result, setResult] = useState<AskResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -22,7 +22,7 @@ export default function App() {
   async function run(q: string) {
     const text = q.trim();
     if (text.length < 3) {
-      setError("Type a question of at least 3 characters.");
+      setError('Type a question of at least 3 characters.');
       return;
     }
     inFlight.current?.abort(); // a newer question replaces an older one
@@ -34,8 +34,8 @@ export default function App() {
     try {
       setResult(await ask(text, k, controller.signal));
     } catch (err) {
-      if (err instanceof DOMException && err.name === "AbortError") return;
-      setError(err instanceof Error ? err.message : "Something went wrong.");
+      if (err instanceof DOMException && err.name === 'AbortError') return;
+      setError(err instanceof Error ? err.message : 'Something went wrong.');
       setResult(null);
     } finally {
       if (inFlight.current === controller) setLoading(false);
@@ -57,8 +57,8 @@ export default function App() {
       <header className="masthead">
         <h1>Feedback Insights</h1>
         <p>
-          Ask a question about 3,000 public Yelp reviews. Results are found by meaning, not
-          keywords.
+          Ask a question about 3,000 public Yelp reviews. Results are found by
+          meaning, not keywords.
         </p>
       </header>
 
@@ -88,13 +88,18 @@ export default function App() {
           </select>
         </label>
         <button type="submit" disabled={loading}>
-          {loading ? "Searching…" : "Ask"}
+          {loading ? 'Searching…' : 'Ask'}
         </button>
       </form>
 
       <div className="examples" aria-label="Example questions">
         {EXAMPLES.map((q) => (
-          <button key={q} type="button" onClick={() => pickExample(q)} disabled={loading}>
+          <button
+            key={q}
+            type="button"
+            onClick={() => pickExample(q)}
+            disabled={loading}
+          >
             {q}
           </button>
         ))}
@@ -128,13 +133,15 @@ export default function App() {
             </h2>
             {!result.summarized && result.comments.length > 0 && (
               <p className="hint">
-                Theme summaries are written by Claude through this project's MCP server. This
-                page shows the comments it would read.
+                Theme summaries are written by Claude through this project's MCP
+                server. This page shows the comments it would read.
               </p>
             )}
             {result.note && <p className="hint">{result.note}</p>}
             {result.comments.length === 0 ? (
-              <p className="hint">No comments found. Try rephrasing the question.</p>
+              <p className="hint">
+                No comments found. Try rephrasing the question.
+              </p>
             ) : (
               <div className="comments">
                 {result.comments.map((c, i) => (
@@ -147,7 +154,9 @@ export default function App() {
       )}
 
       <footer>
-        <a href="https://github.com/peter-ruedi/feedback-insights">Source on GitHub</a>
+        <a href="https://github.com/peter-ruedi/feedback-insights">
+          Source on GitHub
+        </a>
         <span>Python · FastAPI · PostgreSQL + pgvector · MCP · React</span>
       </footer>
     </div>

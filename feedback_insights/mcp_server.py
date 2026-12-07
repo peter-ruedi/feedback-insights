@@ -21,16 +21,20 @@ from . import config
 from .db import comments as comments_db, connect
 from .models.mcp import Comment, SearchResult, Stats
 
-logging.basicConfig(stream=sys.stderr, level=logging.INFO,
-                    format="%(asctime)s %(levelname)s %(message)s")
-log = logging.getLogger("feedback_insights.mcp")
+logging.basicConfig(
+    stream=sys.stderr,
+    level=logging.INFO,
+    format='%(asctime)s %(levelname)s %(message)s',
+)
+log = logging.getLogger('feedback_insights.mcp')
 
 MAX_K = 50
 
-mcp = MCPServer("feedback-insights")
+mcp = MCPServer('feedback-insights')
 
 
 # ---- data access (replaced with fakes in tests) -------------------------
+
 
 def _search(question: str, k: int):
     from .search import search
@@ -46,6 +50,7 @@ def _stats() -> Stats:
 
 # ---- tools ---------------------------------------------------------------
 
+
 @mcp.tool()
 def search_feedback(question: str, k: int = 20) -> SearchResult:
     """Find the customer comments most relevant to a question, by meaning (not keywords).
@@ -57,12 +62,20 @@ def search_feedback(question: str, k: int = 20) -> SearchResult:
     """
     k = max(1, min(k, MAX_K))
     hits = _search(question, k)
-    log.info("search_feedback question=%r k=%d returned=%d", question, k, len(hits))
+    log.info('search_feedback question=%r k=%d returned=%d', question, k, len(hits))
     return SearchResult(
         question=question,
-        comments=[Comment(id=h.id, text=h.body, rating=h.rating,
-                          similarity=round(1 - h.distance, 3)) for h in hits],
+        comments=[
+            Comment(
+                id=h.id,
+                text=h.body,
+                rating=h.rating,
+                similarity=round(1 - h.distance, 3),
+            )
+            for h in hits
+        ],
     )
+
 
 @mcp.tool()
 def feedback_stats() -> Stats:
@@ -72,6 +85,7 @@ def feedback_stats() -> Stats:
     how ratings are distributed.
     """
     return _stats()
+
 
 @mcp.prompt()
 def analyze_feedback() -> str:
@@ -94,10 +108,12 @@ command (or, if there is none, ask me what I want to know).
 
 
 def main() -> None:
-    log.info("feedback-insights MCP server starting (database: %s)",
-             config.DATABASE_URL.rsplit("@", 1)[-1])  # host/db only, no password
-    mcp.run(transport="stdio")
+    log.info(
+        'feedback-insights MCP server starting (database: %s)',
+        config.DATABASE_URL.rsplit('@', 1)[-1],
+    )  # host/db only, no password
+    mcp.run(transport='stdio')
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     main()

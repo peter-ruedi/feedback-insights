@@ -12,9 +12,11 @@ INSERT_SQL = """
     ON CONFLICT (source, source_id) DO NOTHING
 """
 
-UNEMBEDDED_SQL = "SELECT id, body FROM comments WHERE embedding IS NULL ORDER BY id LIMIT %s"
+UNEMBEDDED_SQL = (
+    'SELECT id, body FROM comments WHERE embedding IS NULL ORDER BY id LIMIT %s'
+)
 
-SET_EMBEDDING_SQL = "UPDATE comments SET embedding = %s WHERE id = %s"
+SET_EMBEDDING_SQL = 'UPDATE comments SET embedding = %s WHERE id = %s'
 
 # `<=>` is pgvector's cosine-distance operator; ORDER BY it uses the HNSW index.
 NEAREST_SQL = """
@@ -73,8 +75,11 @@ def nearest(conn, vector, k: int = 20) -> list[Hit]:
     import numpy as np
 
     with conn.cursor() as cur:
-        cur.execute(NEAREST_SQL, {"vec": np.asarray(vector, dtype=np.float32), "k": k})
-        return [Hit(id=r[0], body=r[1], rating=r[2], distance=float(r[3])) for r in cur.fetchall()]
+        cur.execute(NEAREST_SQL, {'vec': np.asarray(vector, dtype=np.float32), 'k': k})
+        return [
+            Hit(id=r[0], body=r[1], rating=r[2], distance=float(r[3]))
+            for r in cur.fetchall()
+        ]
 
 
 def stats(conn) -> DatasetStats:
@@ -82,13 +87,20 @@ def stats(conn) -> DatasetStats:
     with conn.cursor() as cur:
         cur.execute(STATS_SQL)
         total, embedded, by_rating, sources = cur.fetchone()
-    return DatasetStats(total_comments=total, embedded_comments=embedded,
-                        by_rating=dict(sorted(by_rating.items())), sources=list(sources))
+    return DatasetStats(
+        total_comments=total,
+        embedded_comments=embedded,
+        by_rating=dict(sorted(by_rating.items())),
+        sources=list(sources),
+    )
 
 
 # ---- whole jobs: open their own connection and commit --------------------
 
-def save_comments(source: str, comments: Iterable[Comment], database_url: str | None = None) -> int:
+
+def save_comments(
+    source: str, comments: Iterable[Comment], database_url: str | None = None
+) -> int:
     """Store comments for a dataset, skipping ones already stored; return how many were new."""
     from .connection import connect
 
@@ -96,9 +108,12 @@ def save_comments(source: str, comments: Iterable[Comment], database_url: str | 
         return insert_comments(conn, source, comments)
 
 
-def fill_missing_embeddings(embed: Callable[[list[str]], Sequence], batch_size: int = 256,
-                            database_url: str | None = None,
-                            on_batch: Callable[[int], None] | None = None) -> int:
+def fill_missing_embeddings(
+    embed: Callable[[list[str]], Sequence],
+    batch_size: int = 256,
+    database_url: str | None = None,
+    on_batch: Callable[[int], None] | None = None,
+) -> int:
     """Embed every comment without an embedding, `batch_size` at a time; return the count.
 
     `embed` turns a list of texts into vectors, one per text. Each batch is
@@ -115,9 +130,11 @@ def fill_missing_embeddings(embed: Callable[[list[str]], Sequence], batch_size: 
             # unembedded() would return them forever: fail instead of looping.
             if len(vectors) != len(rows):
                 raise RuntimeError(
-                    f"embed() returned {len(vectors)} vectors for {len(rows)} texts"
+                    f'embed() returned {len(vectors)} vectors for {len(rows)} texts'
                 )
-            set_embeddings(conn, [(row_id, vec) for (row_id, _), vec in zip(rows, vectors)])
+            set_embeddings(
+                conn, [(row_id, vec) for (row_id, _), vec in zip(rows, vectors)]
+            )
             conn.commit()
             total += len(rows)
             if on_batch:

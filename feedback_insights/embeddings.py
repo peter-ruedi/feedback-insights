@@ -24,16 +24,17 @@ def get_model():
         # Check the model before keeping it: if the size is wrong, _model stays
         # None, so every later call fails the same way instead of quietly
         # returning vectors that don't fit the table.
-        model = TextEmbedding(model_name=config.EMBEDDING_MODEL,
-                              cache_dir=config.EMBEDDING_CACHE_DIR)
-        dim = len(next(iter(model.embed(["dimension check"]))))
+        model = TextEmbedding(
+            model_name=config.EMBEDDING_MODEL, cache_dir=config.EMBEDDING_CACHE_DIR
+        )
+        dim = len(next(iter(model.embed(['dimension check']))))
         if dim != config.EMBEDDING_DIM:
             raise RuntimeError(
-                f"{config.EMBEDDING_MODEL} outputs {dim} dims but the table expects "
-                f"{config.EMBEDDING_DIM}; change vector({config.EMBEDDING_DIM}) in db/init.sql"
+                f'{config.EMBEDDING_MODEL} outputs {dim} dims but the table expects '
+                f'{config.EMBEDDING_DIM}; change vector({config.EMBEDDING_DIM}) in db/init.sql'
             )
         _model = model
-        
+
     return _model
 
 

@@ -16,25 +16,31 @@ from datasets import load_dataset
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--dataset", default="Yelp/yelp_review_full")
-    parser.add_argument("--split", default="train")
-    parser.add_argument("--n", type=int, default=3000)
-    parser.add_argument("--seed", type=int, default=42)
-    parser.add_argument("--out", type=Path, default=Path("data/yelp_sample.csv"))
+    parser.add_argument('--dataset', default='Yelp/yelp_review_full')
+    parser.add_argument('--split', default='train')
+    parser.add_argument('--n', type=int, default=3000)
+    parser.add_argument('--seed', type=int, default=42)
+    parser.add_argument('--out', type=Path, default=Path('data/yelp_sample.csv'))
     args = parser.parse_args()
 
     ds = load_dataset(args.dataset, split=args.split)
     sample = ds.shuffle(seed=args.seed).select(range(args.n))
 
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    with args.out.open("w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=["id", "text", "rating"])
+    with args.out.open('w', newline='', encoding='utf-8') as f:
+        writer = csv.DictWriter(f, fieldnames=['id', 'text', 'rating'])
         writer.writeheader()
         for i, row in enumerate(sample):
-            writer.writerow({"id": f"{args.split}-{i}", "text": row["text"], "rating": row["label"] + 1})
+            writer.writerow(
+                {
+                    'id': f'{args.split}-{i}',
+                    'text': row['text'],
+                    'rating': row['label'] + 1,
+                }
+            )
 
-    print(f"Wrote {args.n} rows to {args.out}")
+    print(f'Wrote {args.n} rows to {args.out}')
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     main()

@@ -14,7 +14,7 @@ class FakeModel:
     lengths, so both the order and the normalizing are tested.
     """
 
-    DIRECTIONS = {"a": {0: 2.0}, "b": {1: 3.0}, "c": {0: 3.0, 2: 4.0}}
+    DIRECTIONS = {'a': {0: 2.0}, 'b': {1: 3.0}, 'c': {0: 3.0, 2: 4.0}}
 
     def __init__(self):
         self.calls = []
@@ -31,12 +31,12 @@ class FakeModel:
 @pytest.fixture
 def fake_model(monkeypatch):
     model = FakeModel()
-    monkeypatch.setattr(embeddings, "get_model", lambda: model)
+    monkeypatch.setattr(embeddings, 'get_model', lambda: model)
     return model
 
 
 def test_one_unit_length_vector_per_text_in_order(fake_model):
-    out = embeddings.embed_texts(["a", "b", "c"])
+    out = embeddings.embed_texts(['a', 'b', 'c'])
     assert out.shape == (3, 384)
     assert out.dtype == np.float32
     assert np.allclose(np.linalg.norm(out, axis=1), 1.0)
@@ -46,11 +46,11 @@ def test_one_unit_length_vector_per_text_in_order(fake_model):
     assert np.allclose(out[1, :3], [0.0, 1.0, 0.0])  # "b"
     assert np.allclose(out[2, :3], [0.6, 0.0, 0.8])  # "c"
     assert np.allclose(out[:, 3:], 0.0)
-    assert fake_model.calls == [["a", "b", "c"]]
+    assert fake_model.calls == [['a', 'b', 'c']]
 
 
 def test_order_follows_the_input_not_a_fixed_pattern(fake_model):
-    out = embeddings.embed_texts(["c", "a"])
+    out = embeddings.embed_texts(['c', 'a'])
     assert np.allclose(out[0, :3], [0.6, 0.0, 0.8])  # "c" first
     assert np.allclose(out[1, :3], [1.0, 0.0, 0.0])  # then "a"
 
@@ -82,13 +82,15 @@ def test_wrong_size_model_is_rejected_on_every_call(monkeypatch):
             for _ in texts:
                 yield np.ones(768, dtype=np.float32)
 
-    monkeypatch.setitem(sys.modules, "fastembed", types.SimpleNamespace(TextEmbedding=WrongSizeModel))
-    monkeypatch.setattr(embeddings, "_model", None)
+    monkeypatch.setitem(
+        sys.modules, 'fastembed', types.SimpleNamespace(TextEmbedding=WrongSizeModel)
+    )
+    monkeypatch.setattr(embeddings, '_model', None)
 
     for _ in range(2):
-        with pytest.raises(RuntimeError, match="768 dims"):
+        with pytest.raises(RuntimeError, match='768 dims'):
             embeddings.get_model()
         assert embeddings._model is None
     assert WrongSizeModel.created == 2  # rebuilt and re-checked each time
     with pytest.raises(RuntimeError):
-        embeddings.embed_texts(["still refused"])
+        embeddings.embed_texts(['still refused'])

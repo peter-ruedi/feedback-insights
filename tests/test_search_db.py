@@ -12,8 +12,8 @@ import pytest
 
 from feedback_insights.db import comments as comments_db
 
-URL = os.environ.get("TEST_DATABASE_URL")
-pytestmark = pytest.mark.skipif(not URL, reason="TEST_DATABASE_URL not set")
+URL = os.environ.get('TEST_DATABASE_URL')
+pytestmark = pytest.mark.skipif(not URL, reason='TEST_DATABASE_URL not set')
 
 
 def unit(*xs):
@@ -31,18 +31,18 @@ def conn():
     from pgvector.psycopg import register_vector
 
     with psycopg.connect(URL) as c:
-        c.execute("CREATE EXTENSION IF NOT EXISTS vector")
+        c.execute('CREATE EXTENSION IF NOT EXISTS vector')
         register_vector(c)
         # A temp table named `comments` shadows the real one for this session only.
         c.execute("""CREATE TEMP TABLE comments (
             id BIGINT PRIMARY KEY, body TEXT, rating SMALLINT, embedding vector(384))""")
         rows = [
-            (1, "about prices", 2, unit(1, 0)),
-            (2, "mostly prices", 3, unit(0.9, 0.1)),
-            (3, "about service", 5, unit(0, 1)),
-            (4, "not embedded yet", 4, None),
+            (1, 'about prices', 2, unit(1, 0)),
+            (2, 'mostly prices', 3, unit(0.9, 0.1)),
+            (3, 'about service', 5, unit(0, 1)),
+            (4, 'not embedded yet', 4, None),
         ]
-        c.cursor().executemany("INSERT INTO comments VALUES (%s, %s, %s, %s)", rows)
+        c.cursor().executemany('INSERT INTO comments VALUES (%s, %s, %s, %s)', rows)
         yield c
 
 
@@ -66,5 +66,5 @@ def test_stats_counts_totals_and_ratings(conn):
     stats = comments_db.stats(conn)
     assert stats.total_comments == 4
     assert stats.embedded_comments == 3
-    assert stats.by_rating == {"2": 1, "3": 1, "4": 1, "5": 1}
-    assert stats.sources == ["test"]
+    assert stats.by_rating == {'2': 1, '3': 1, '4': 1, '5': 1}
+    assert stats.sources == ['test']

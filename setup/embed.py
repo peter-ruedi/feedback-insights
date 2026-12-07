@@ -18,20 +18,22 @@ from feedback_insights.embeddings import embed_texts
 def embed_missing(database_url: str, batch_size: int = 256) -> int:
     """Embed every comment that has no embedding yet; return how many were embedded."""
     return comments_db.fill_missing_embeddings(
-        embed_texts, batch_size, database_url,
-        on_batch=lambda total: print(f"  embedded {total} so far"),
+        embed_texts,
+        batch_size,
+        database_url,
+        on_batch=lambda total: print(f'  embedded {total} so far'),
     )
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--batch-size", type=int, default=256)
+    parser.add_argument('--batch-size', type=int, default=256)
     args = parser.parse_args()
 
     start = time.perf_counter()
     n = embed_missing(DATABASE_URL, args.batch_size)
-    print(f"Embedded {n} comments in {time.perf_counter() - start:.1f}s.")
+    print(f'Embedded {n} comments in {time.perf_counter() - start:.1f}s.')
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     main()

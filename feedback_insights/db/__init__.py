@@ -8,4 +8,4 @@ Everything else calls these functions and never writes SQL itself.
 
 from .connection import connect
 
-__all__ = ["connect"]
+__all__ = ['connect']

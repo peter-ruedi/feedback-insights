@@ -1,5 +1,5 @@
-import type { Theme } from "../types";
-import { CommentCard } from "./CommentCard";
+import type { Theme } from '../types';
+import { CommentCard } from './CommentCard';
 
 export function ThemeCard({ theme }: { theme: Theme }) {
   const n = theme.comments.length;
@@ -9,7 +9,7 @@ export function ThemeCard({ theme }: { theme: Theme }) {
       <p>{theme.summary}</p>
       <details>
         <summary>
-          {n} supporting comment{n === 1 ? "" : "s"}
+          {n} supporting comment{n === 1 ? '' : 's'}
         </summary>
         <div className="theme-comments">
           {theme.comments.map((c) => (
