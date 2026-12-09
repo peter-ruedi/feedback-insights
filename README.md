@@ -103,12 +103,14 @@ psql "$(grep DATABASE_URL .env | cut -d= -f2)" -c \
   "SELECT count(*) AS total, count(embedding) AS embedded FROM comments;"
 ```
 
-**Start the API and the page** (two terminals):
+**Start the API and the page** (one command; Ctrl+C stops both):
 
 ```bash
-make api                                   # FastAPI on http://localhost:8001 (docs at /docs)
-cd web && npm install && npm run dev       # page on http://localhost:5173
+cd web && npm install && cd ..             # first time only
+make dev                                   # API on http://localhost:8001, page on http://localhost:5173
 ```
+
+Or run them in two terminals: `make api` and `cd web && npm run dev`.
 
 Optional: set `ANTHROPIC_API_KEY` in `.env` and `/ask` also returns Claude-written themes.
 
