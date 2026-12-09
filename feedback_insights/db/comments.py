@@ -84,7 +84,9 @@ def nearest(conn, vector, k: int = 20, source: str | None = None) -> list[Hit]:
     """
     import numpy as np
 
-    with conn.cursor() as cur:
+    with conn.transaction(), conn.cursor() as cur:
+        # A transaction block of its own, so SET LOCAL also takes effect on an
+        # autocommit connection (where it would otherwise be silently ignored).
         if source is not None:
             cur.execute('SET LOCAL hnsw.iterative_scan = relaxed_order')
         cur.execute(

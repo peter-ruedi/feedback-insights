@@ -25,6 +25,27 @@ def unit(*xs):
     return v / np.linalg.norm(v)
 
 
+def _crowd(conn):
+    """400 'other' comments nearer the query than 30 'yelp' ones, behind an HNSW index."""
+    import numpy as np
+
+    rng = np.random.default_rng(0)
+
+    def near(base, noise):
+        v = np.zeros(384, dtype=np.float32)
+        v[:2] = base
+        v[2:] = rng.normal(0, noise, 382)
+        return v / np.linalg.norm(v)
+
+    rows = [(1000 + i, 'other', 'o', 3, near((1.0, 0.0), 0.01)) for i in range(400)]
+    rows += [(2000 + i, 'yelp', 'y', 3, near((1.0, 0.6), 0.01)) for i in range(30)]
+    conn.cursor().executemany(
+        'INSERT INTO comments (id, source, body, rating, embedding) VALUES (%s, %s, %s, %s, %s)',
+        rows,
+    )
+    conn.execute('CREATE INDEX ON comments USING hnsw (embedding vector_cosine_ops)')
+
+
 @pytest.fixture
 def conn():
     import psycopg
@@ -121,3 +142,15 @@ def test_filtered_search_fills_k_even_when_another_source_is_nearer(conn):
     hits = nearest(conn, query, k=20, source='yelp')
     assert len(hits) == 20  # fixed: k results despite the crowding
     assert [h.distance for h in hits] == sorted(h.distance for h in hits)
+
+
+def test_filtered_search_fills_k_on_an_autocommit_connection(conn):
+    from feedback_insights.db.comments import nearest
+
+    _crowd(conn)
+    conn.commit()  # temp table and data persist for the session
+    conn.autocommit = True  # no surrounding transaction from here on
+    conn.execute('SET enable_seqscan = off')  # session-wide: force the index path
+
+    hits = nearest(conn, unit(1, 0), k=20, source='yelp')
+    assert len(hits) == 20  # SET LOCAL took effect inside nearest's own transaction

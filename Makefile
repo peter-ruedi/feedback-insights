@@ -6,7 +6,7 @@ PYTHON ?= $(if $(wildcard $(VENV)/bin/python),$(VENV)/bin/python,python)
 .PHONY: api dev test lint format embed eval
 
 api:
-	$(PYTHON) uvicorn feedback_insights.api:app --reload --port 8001
+	$(PYTHON) -m uvicorn feedback_insights.api:app --reload --port 8001
 
 # API and web page together in one terminal; Ctrl+C stops both.
 dev:
