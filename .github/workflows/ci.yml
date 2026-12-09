@@ -7,15 +7,15 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       # Pinned to the local version so CI and `make lint` enable the same rules.
       - run: pip install ruff==0.17.6
       - run: ruff check .
       - run: ruff format --check .
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: 20
           cache: npm
@@ -41,8 +41,8 @@ jobs:
           --health-cmd "pg_isready -U feedback"
           --health-interval 2s --health-retries 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       # Everything the tests import, minus sentence-transformers (large; tests don't load the model).
