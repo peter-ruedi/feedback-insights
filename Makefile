@@ -1,7 +1,12 @@
+# Use the project's virtualenv if it exists, so targets work without
+# activating it; fall back to whatever `python` is on PATH otherwise.
+VENV ?= .venv
+PYTHON ?= $(if $(wildcard $(VENV)/bin/python),$(VENV)/bin/python,python)
+
 .PHONY: api dev test lint format embed eval
 
 api:
-	uvicorn feedback_insights.api:app --reload --port 8001
+	$(PYTHON) uvicorn feedback_insights.api:app --reload --port 8001
 
 # API and web page together in one terminal; Ctrl+C stops both.
 dev:
@@ -25,7 +30,7 @@ format:
 	cd web && ./node_modules/.bin/prettier --write --log-level warn .
 
 embed:
-	python -m setup.embed
+	$(PYTHON) -m setup.embed
 
 eval:
-	python eval/run_retrieval.py
+	$(PYTHON) eval/run_retrieval.py

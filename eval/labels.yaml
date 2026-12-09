@@ -873,3 +873,73 @@ q25:
   - train-1983
   - train-606
   unsure: []
+q26:
+  not_relevant:
+  - train-1943
+  question: How do the employees treat customers?
+  relevant:
+  - train-1137
+  - train-1201
+  - train-126
+  - train-133
+  - train-1457
+  - train-1611
+  - train-1642
+  - train-1672
+  - train-1900
+  - train-1947
+  - train-1968
+  - train-208
+  - train-2133
+  - train-2218
+  - train-224
+  - train-2335
+  - train-2408
+  - train-2637
+  - train-2687
+  - train-2774
+  - train-360
+  - train-373
+  - train-383
+  - train-448
+  - train-478
+  - train-699
+  - train-850
+  - train-909
+  - train-956
+  unsure: []
+q27:
+  not_relevant:
+  - train-1797
+  - train-1900
+  - train-1968
+  - train-2433
+  - train-2687
+  - train-269
+  - train-2774
+  question: Do customers complain about slow service or long waits?
+  relevant:
+  - train-133
+  - train-1369
+  - train-142
+  - train-1510
+  - train-1596
+  - train-1611
+  - train-1625
+  - train-1813
+  - train-1943
+  - train-2040
+  - train-208
+  - train-2317
+  - train-2362
+  - train-2408
+  - train-249
+  - train-2592
+  - train-404
+  - train-512
+  - train-598
+  - train-833
+  - train-956
+  - train-979
+  unsure:
+  - train-1391

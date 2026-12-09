@@ -20,12 +20,15 @@ SET_EMBEDDING_SQL = 'UPDATE comments SET embedding = %s WHERE id = %s'
 
 # `<=>` is pgvector's cosine-distance operator; ORDER BY it uses the HNSW index.
 NEAREST_SQL = """
-    SELECT id, body, rating, embedding <=> %(vec)s AS distance
-    FROM comments
-    WHERE embedding IS NOT NULL
-      AND (%(source)s::text IS NULL OR source = %(source)s)
-    ORDER BY embedding <=> %(vec)s
-    LIMIT %(k)s
+    WITH ranked AS MATERIALIZED (
+        SELECT id, body, rating, embedding <=> %(vec)s AS distance
+        FROM comments
+        WHERE embedding IS NOT NULL
+          AND (%(source)s::text IS NULL OR source = %(source)s)
+        ORDER BY embedding <=> %(vec)s
+        LIMIT %(k)s
+    )
+    SELECT id, body, rating, distance FROM ranked ORDER BY distance
 """
 
 # One statement on purpose: under PostgreSQL's default Read Committed isolation
@@ -74,12 +77,16 @@ def set_embeddings(conn, rows: Sequence[tuple[int, object]]) -> None:
 def nearest(conn, vector, k: int = 20, source: str | None = None) -> list[Hit]:
     """The k comments whose embeddings are closest to `vector`, nearest first.
 
-    With `source`, only that dataset is searched; the filter runs before the
-    LIMIT, so other datasets can't take places in the top k.
+    With `source`, only that dataset is searched. The HNSW index collects a fixed
+    batch of candidates before the filter runs, so another dataset could crowd
+    out every match; iterative scanning (pgvector >= 0.8) keeps scanning until
+    k rows pass the filter. SET LOCAL ends with the current transaction.
     """
     import numpy as np
 
     with conn.cursor() as cur:
+        if source is not None:
+            cur.execute('SET LOCAL hnsw.iterative_scan = relaxed_order')
         cur.execute(
             NEAREST_SQL,
             {'vec': np.asarray(vector, dtype=np.float32), 'k': k, 'source': source},

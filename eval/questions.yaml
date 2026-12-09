@@ -12,8 +12,10 @@
 #   specific    narrow topic, a handful expected
 #   business    non-restaurant businesses (the Yelp data covers all kinds)
 #   rare        few or no relevant comments: the system shouldn't pretend
-#   paraphrase  same need as another question, worded differently;
-#               results should overlap with the question in `paraphrase_of`
+#   paraphrase  exactly the same information need as the question in
+#               `paraphrase_of`, worded differently: both must be answered by
+#               the same comments (same topic AND same sentiment), so their
+#               results should overlap
 
 source: yelp_review_full
 
@@ -51,6 +53,7 @@ questions:
   - id: q10
     type: specific
     question: Are there good vegetarian or vegan options?
+    notes: relevant if it says anything about vegetarian or vegan food, positive or negative; a dish alone isn't enough
   - id: q11
     type: specific
     question: Is it a good place to bring kids?
@@ -90,20 +93,29 @@ questions:
     type: rare
     question: Reviews about drone deliveries
 
-  # ---- paraphrases ---------------------------------------------------------
+  # ---- paraphrases: same information need, different wording ------------
   - id: q21
     type: paraphrase
     paraphrase_of: q01
     question: Is it good value for money?
-  - id: q22
+  - id: q26
     type: paraphrase
     paraphrase_of: q02
-    question: Complaints about rude or unfriendly employees
-  - id: q23
+    question: How do the employees treat customers?
+  - id: q27
     type: paraphrase
     paraphrase_of: q03
+    question: Do customers complain about slow service or long waits?
+
+  # ---- former paraphrases, kept as their own questions ---------------------
+  # They ask for different comments than q02-q04 (complaints only, neutral,
+  # or named dishes), so comparing their results with those would mislead.
+  - id: q22
+    type: specific
+    question: Complaints about rude or unfriendly employees
+  - id: q23
+    type: topic
     question: Did people have to wait long to be served?
   - id: q24
-    type: paraphrase
-    paraphrase_of: q04
+    type: specific
     question: Which dishes do reviewers recommend?

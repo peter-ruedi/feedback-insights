@@ -83,3 +83,41 @@ def test_source_filter_applies_before_the_limit(conn):
     assert [h.id for h in nearest(conn, unit(1, 0), k=2)] == [1, 2]
     # only yelp, still up to k
     assert [h.id for h in nearest(conn, unit(1, 0), k=2, source='yelp')] == [3]
+
+
+def test_filtered_search_fills_k_even_when_another_source_is_nearer(conn):
+    """400 'other' comments sit closer to the query than all 30 'yelp' ones.
+    A plain HNSW scan sees only ~40 candidates, all 'other', so filtering
+    leaves too few; iterative scanning must still return 20 yelp results."""
+    import numpy as np
+
+    from feedback_insights.db.comments import nearest
+
+    rng = np.random.default_rng(0)
+
+    def near(base, noise):
+        v = np.zeros(384, dtype=np.float32)
+        v[:2] = base
+        v[2:] = rng.normal(0, noise, 382)
+        return v / np.linalg.norm(v)
+
+    rows = [(1000 + i, 'other', 'o', 3, near((1.0, 0.0), 0.01)) for i in range(400)]
+    rows += [(2000 + i, 'yelp', 'y', 3, near((1.0, 0.6), 0.01)) for i in range(30)]
+    conn.cursor().executemany(
+        'INSERT INTO comments (id, source, body, rating, embedding) VALUES (%s, %s, %s, %s, %s)',
+        rows,
+    )
+    conn.execute('CREATE INDEX ON comments USING hnsw (embedding vector_cosine_ops)')
+    conn.execute('SET LOCAL enable_seqscan = off')  # force the approximate index path
+
+    query = unit(1, 0)
+    plain = conn.execute(
+        "SELECT count(*) FROM (SELECT id FROM comments WHERE embedding IS NOT NULL AND source = 'yelp' "
+        'ORDER BY embedding <=> %s LIMIT 20) t',
+        (query,),
+    ).fetchone()[0]
+    assert plain < 20  # the problem, reproduced
+
+    hits = nearest(conn, query, k=20, source='yelp')
+    assert len(hits) == 20  # fixed: k results despite the crowding
+    assert [h.distance for h in hits] == sorted(h.distance for h in hits)
