@@ -1,8 +1,8 @@
 import pytest
 
 pytest.importorskip('mcp')
-from feedback_insights import mcp_server  # noqa: E402
-from feedback_insights.models.feedback import Hit  # noqa: E402
+from feedback_insights import mcp_server
+from feedback_insights.models.feedback import Hit
 
 HITS = [
     Hit(id=7, body='Too pricey for what you get.', rating=2, distance=0.1),

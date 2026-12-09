@@ -1,4 +1,4 @@
-.PHONY: api dev test embed
+.PHONY: api dev test lint format embed eval
 
 api:
 	uvicorn feedback_insights.api:app --reload --port 8001
@@ -10,7 +10,22 @@ dev:
 	cd web && npm run dev
 
 test:
-	TEST_DATABASE_URL=postgresql://feedback:feedback@localhost:5432/feedback pytest -v
+	TEST_DATABASE_URL=postgresql://feedback:feedback@localhost:5432/feedback .venv/bin/pytest -v
+
+# Check only, changes nothing; CI runs the same checks. Run before pushing.
+lint:
+	.venv/bin/ruff check .
+	.venv/bin/ruff format --check .
+	cd web && ./node_modules/.bin/prettier --check . && npm run lint
+
+# Fix what can be fixed automatically: lint autofixes, then formatting.
+format:
+	.venv/bin/ruff check --fix --exit-zero .
+	.venv/bin/ruff format .
+	cd web && ./node_modules/.bin/prettier --write --log-level warn .
 
 embed:
 	python -m setup.embed
+
+eval:
+	python eval/run_retrieval.py

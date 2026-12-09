@@ -9,9 +9,9 @@ from __future__ import annotations
 
 import argparse
 import csv
+from collections.abc import Iterable, Iterator
 from datetime import datetime
 from pathlib import Path
-from typing import Iterable, Iterator
 
 from feedback_insights.db import comments as comments_db
 from feedback_insights.models.feedback import Comment
@@ -36,7 +36,7 @@ def _parse_rating(value: str | None) -> int | None:
 def _parse_date(value: str | None) -> datetime | None:
     if value is None or value.strip() == '':
         return None
-    return datetime.fromisoformat(value.strip().replace('Z', '+00:00'))
+    return datetime.fromisoformat(value.strip())  # 3.11+ accepts a trailing 'Z'
 
 
 def parse_rows(rows: Iterable[dict[str, str]]) -> Iterator[Comment]:

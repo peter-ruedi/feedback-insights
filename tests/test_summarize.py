@@ -30,10 +30,8 @@ def test_parse_keeps_valid_ids_and_drops_invented_ones():
         },
         HITS,
     )
-    assert [c.id for c in themes[0].comments] == [
-        1,
-        2,
-    ]  # 99 was never retrieved; dup removed
+    # 99 was never retrieved; dup removed
+    assert [c.id for c in themes[0].comments] == [1, 2]
     assert note is None
 
 

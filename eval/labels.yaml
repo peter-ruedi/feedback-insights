@@ -1,0 +1,875 @@
+q01:
+  not_relevant:
+  - train-1503
+  - train-670
+  question: What do people say about prices?
+  relevant:
+  - train-1306
+  - train-1357
+  - train-1435
+  - train-1716
+  - train-1740
+  - train-1756
+  - train-176
+  - train-1767
+  - train-185
+  - train-1949
+  - train-2024
+  - train-2088
+  - train-225
+  - train-2513
+  - train-2584
+  - train-2590
+  - train-2591
+  - train-274
+  - train-2743
+  - train-2849
+  - train-2918
+  - train-2971
+  - train-415
+  - train-43
+  - train-592
+  - train-614
+  - train-807
+  - train-991
+  unsure: []
+q02:
+  not_relevant:
+  - train-492
+  question: Is the staff friendly?
+  relevant:
+  - train-1067
+  - train-1431
+  - train-1611
+  - train-1711
+  - train-1739
+  - train-1763
+  - train-1791
+  - train-2088
+  - train-2155
+  - train-224
+  - train-2334
+  - train-2335
+  - train-2404
+  - train-2433
+  - train-2524
+  - train-2545
+  - train-2736
+  - train-2774
+  - train-2948
+  - train-2978
+  - train-2993
+  - train-335
+  - train-360
+  - train-373
+  - train-422
+  - train-528
+  - train-872
+  - train-909
+  - train-956
+  unsure: []
+q03:
+  not_relevant:
+  - train-2433
+  - train-34
+  question: Complaints about waiting times
+  relevant:
+  - train-1062
+  - train-1169
+  - train-1256
+  - train-133
+  - train-1369
+  - train-1399
+  - train-142
+  - train-1510
+  - train-1611
+  - train-1625
+  - train-1813
+  - train-1943
+  - train-208
+  - train-2115
+  - train-2317
+  - train-2339
+  - train-249
+  - train-2523
+  - train-2592
+  - train-269
+  - train-2872
+  - train-512
+  - train-598
+  - train-650
+  - train-67
+  - train-833
+  - train-953
+  - train-979
+  unsure: []
+q04:
+  not_relevant:
+  - train-1212
+  - train-1521
+  - train-1672
+  - train-1831
+  - train-1890
+  - train-2735
+  - train-2818
+  - train-2977
+  - train-352
+  - train-734
+  question: What do people love about the food?
+  relevant:
+  - train-1008
+  - train-1078
+  - train-112
+  - train-1142
+  - train-1402
+  - train-1518
+  - train-1603
+  - train-1825
+  - train-1879
+  - train-1945
+  - train-1953
+  - train-2126
+  - train-2211
+  - train-2356
+  - train-2600
+  - train-2632
+  - train-354
+  - train-449
+  - train-684
+  - train-804
+  unsure: []
+q05:
+  not_relevant:
+  - train-1463
+  - train-2158
+  - train-2355
+  - train-2401
+  - train-2906
+  - train-590
+  - train-631
+  question: Is the place clean?
+  relevant:
+  - train-1206
+  - train-138
+  - train-1581
+  - train-1615
+  - train-1828
+  - train-1888
+  - train-1914
+  - train-2119
+  - train-2229
+  - train-2543
+  - train-2548
+  - train-26
+  - train-2770
+  - train-2948
+  - train-388
+  - train-400
+  - train-414
+  - train-45
+  - train-464
+  - train-471
+  - train-477
+  - train-596
+  - train-886
+  unsure: []
+q06:
+  not_relevant:
+  - train-1186
+  - train-1664
+  - train-1739
+  - train-2604
+  - train-554
+  - train-880
+  question: How is the atmosphere or decor?
+  relevant:
+  - train-1224
+  - train-1565
+  - train-1662
+  - train-1802
+  - train-1857
+  - train-1902
+  - train-2170
+  - train-226
+  - train-2298
+  - train-2355
+  - train-2430
+  - train-2657
+  - train-2776
+  - train-2781
+  - train-2954
+  - train-400
+  - train-502
+  - train-527
+  - train-567
+  - train-579
+  - train-65
+  - train-668
+  - train-702
+  - train-725
+  unsure: []
+q07:
+  not_relevant:
+  - train-1296
+  - train-1547
+  - train-1558
+  - train-1910
+  - train-1926
+  - train-193
+  - train-2728
+  - train-2762
+  - train-2818
+  - train-460
+  - train-740
+  - train-756
+  - train-923
+  question: Are the portions big enough?
+  relevant:
+  - train-1012
+  - train-1060
+  - train-1255
+  - train-1360
+  - train-1543
+  - train-1603
+  - train-1684
+  - train-1696
+  - train-1702
+  - train-1763
+  - train-1923
+  - train-213
+  - train-2325
+  - train-286
+  - train-684
+  - train-813
+  - train-913
+  unsure: []
+q08:
+  not_relevant:
+  - train-1002
+  - train-1126
+  - train-126
+  - train-160
+  - train-1707
+  - train-1900
+  - train-2283
+  - train-2532
+  - train-2687
+  - train-2987
+  - train-2993
+  - train-850
+  question: How did the business handle complaints or mistakes?
+  relevant:
+  - train-1426
+  - train-1642
+  - train-1794
+  - train-1968
+  - train-1995
+  - train-2061
+  - train-208
+  - train-2220
+  - train-2335
+  - train-2587
+  - train-2654
+  - train-2815
+  - train-2888
+  - train-2999
+  - train-360
+  - train-665
+  - train-677
+  - train-953
+  unsure: []
+q09:
+  not_relevant:
+  - train-1193
+  - train-2077
+  - train-2150
+  - train-2222
+  - train-2470
+  - train-2658
+  - train-362
+  - train-591
+  - train-909
+  question: Is parking a problem?
+  relevant:
+  - train-1127
+  - train-1172
+  - train-1191
+  - train-1343
+  - train-1676
+  - train-1840
+  - train-1894
+  - train-2245
+  - train-2355
+  - train-2367
+  - train-2527
+  - train-2614
+  - train-2708
+  - train-274
+  - train-2878
+  - train-2909
+  - train-410
+  - train-532
+  - train-631
+  - train-841
+  - train-906
+  unsure: []
+q10:
+  not_relevant:
+  - train-1445
+  - train-1564
+  - train-1768
+  - train-1772
+  - train-1878
+  - train-1921
+  - train-2163
+  - train-2340
+  - train-2346
+  - train-2565
+  - train-2598
+  - train-2699
+  - train-2985
+  - train-47
+  - train-934
+  question: Are there good vegetarian or vegan options?
+  relevant:
+  - train-1142
+  - train-1293
+  - train-1294
+  - train-1592
+  - train-2153
+  - train-2323
+  - train-2454
+  - train-2495
+  - train-2741
+  - train-2791
+  - train-292
+  - train-515
+  - train-657
+  - train-666
+  unsure:
+  - train-607
+q11:
+  not_relevant:
+  - train-1129
+  - train-1223
+  - train-1303
+  - train-1615
+  - train-1659
+  - train-2078
+  - train-2081
+  - train-2267
+  - train-228
+  - train-2657
+  - train-2853
+  - train-2885
+  - train-2914
+  - train-31
+  - train-590
+  - train-631
+  - train-734
+  - train-744
+  - train-875
+  - train-95
+  question: Is it a good place to bring kids?
+  relevant:
+  - train-1224
+  - train-2169
+  - train-2611
+  - train-2642
+  - train-271
+  - train-2748
+  - train-313
+  - train-560
+  - train-851
+  - train-910
+  unsure: []
+q12:
+  not_relevant:
+  - train-1454
+  - train-2280
+  - train-2314
+  - train-2545
+  question: What do people think of the drinks or cocktails?
+  relevant:
+  - train-1061
+  - train-1275
+  - train-1317
+  - train-1336
+  - train-135
+  - train-1461
+  - train-179
+  - train-1881
+  - train-1902
+  - train-2075
+  - train-2076
+  - train-2249
+  - train-2429
+  - train-266
+  - train-2704
+  - train-2807
+  - train-2910
+  - train-301
+  - train-330
+  - train-386
+  - train-620
+  - train-654
+  - train-66
+  - train-93
+  - train-960
+  - train-970
+  unsure: []
+q13:
+  not_relevant:
+  - train-1027
+  - train-1098
+  - train-1107
+  - train-126
+  - train-1510
+  - train-161
+  - train-1610
+  - train-1611
+  - train-1661
+  - train-1968
+  - train-2136
+  - train-2400
+  - train-2722
+  - train-441
+  - train-48
+  - train-703
+  - train-85
+  question: How is takeout or delivery?
+  relevant:
+  - train-1138
+  - train-119
+  - train-1204
+  - train-142
+  - train-1506
+  - train-1672
+  - train-1967
+  - train-2182
+  - train-2568
+  - train-2824
+  - train-411
+  - train-559
+  unsure:
+  - train-1332
+q14:
+  not_relevant:
+  - train-1054
+  - train-1104
+  - train-1134
+  - train-138
+  - train-226
+  - train-2335
+  - train-2355
+  - train-2473
+  - train-2527
+  - train-2548
+  - train-267
+  - train-2906
+  - train-368
+  - train-420
+  - train-543
+  - train-872
+  - train-907
+  - train-909
+  question: Is it too noisy to have a conversation?
+  relevant:
+  - train-1365
+  - train-152
+  - train-1760
+  - train-1956
+  - train-1973
+  - train-2778
+  - train-2867
+  - train-2945
+  - train-493
+  - train-499
+  - train-6
+  - train-738
+  unsure: []
+q15:
+  not_relevant:
+  - train-877
+  question: How was the haircut or salon experience?
+  relevant:
+  - train-1124
+  - train-1125
+  - train-118
+  - train-1261
+  - train-1297
+  - train-1318
+  - train-1732
+  - train-1784
+  - train-1805
+  - train-1861
+  - train-2
+  - train-2156
+  - train-2334
+  - train-2376
+  - train-2544
+  - train-2618
+  - train-2640
+  - train-2663
+  - train-2670
+  - train-2856
+  - train-2968
+  - train-450
+  - train-481
+  - train-860
+  - train-866
+  - train-9
+  - train-920
+  - train-948
+  - train-986
+  unsure: []
+q16:
+  not_relevant:
+  - train-1002
+  - train-1110
+  - train-1279
+  - train-1600
+  - train-1913
+  - train-1968
+  - train-2007
+  - train-2099
+  - train-2307
+  - train-2378
+  - train-2470
+  - train-264
+  - train-2687
+  - train-274
+  - train-2780
+  - train-297
+  - train-392
+  - train-659
+  - train-660
+  - train-824
+  - train-992
+  question: Was the car repair shop honest about the work and price?
+  relevant:
+  - train-100
+  - train-1410
+  - train-1550
+  - train-1650
+  - train-1836
+  - train-219
+  - train-234
+  - train-2467
+  - train-570
+  unsure: []
+q17:
+  not_relevant:
+  - train-1067
+  - train-1068
+  - train-2546
+  - train-2573
+  - train-384
+  - train-528
+  - train-597
+  question: What do guests say about the hotel rooms?
+  relevant:
+  - train-1104
+  - train-1205
+  - train-1206
+  - train-1665
+  - train-1698
+  - train-1739
+  - train-1818
+  - train-1914
+  - train-1932
+  - train-2179
+  - train-2267
+  - train-2435
+  - train-2537
+  - train-2770
+  - train-2875
+  - train-31
+  - train-315
+  - train-420
+  - train-462
+  - train-555
+  - train-79
+  - train-795
+  - train-888
+  unsure: []
+q18:
+  not_relevant:
+  - train-1134
+  - train-1240
+  - train-1318
+  - train-1711
+  - train-1784
+  - train-1794
+  - train-1885
+  - train-2131
+  - train-2138
+  - train-2156
+  - train-230
+  - train-2957
+  - train-328
+  - train-432
+  - train-452
+  - train-482
+  - train-67
+  - train-861
+  - train-981
+  question: How was the experience at the doctor's or dentist's office?
+  relevant:
+  - train-1197
+  - train-1528
+  - train-1655
+  - train-1683
+  - train-1989
+  - train-2197
+  - train-2227
+  - train-2464
+  - train-819
+  - train-835
+  - train-994
+  unsure: []
+q19:
+  not_relevant:
+  - train-10
+  - train-141
+  - train-1423
+  - train-1424
+  - train-1678
+  - train-1761
+  - train-1767
+  - train-1821
+  - train-1833
+  - train-185
+  - train-1911
+  - train-1948
+  - train-1949
+  - train-2040
+  - train-2214
+  - train-243
+  - train-2591
+  - train-2628
+  - train-264
+  - train-2669
+  - train-2743
+  - train-2831
+  - train-2890
+  - train-406
+  - train-516
+  - train-560
+  - train-748
+  - train-760
+  - train-768
+  - train-878
+  question: Did anyone pay with cryptocurrency?
+  relevant: []
+  unsure: []
+q20:
+  not_relevant:
+  - train-115
+  - train-1150
+  - train-119
+  - train-1204
+  - train-1268
+  - train-1332
+  - train-1441
+  - train-1610
+  - train-1651
+  - train-1672
+  - train-1703
+  - train-1781
+  - train-1968
+  - train-1988
+  - train-2057
+  - train-2136
+  - train-2190
+  - train-2362
+  - train-2400
+  - train-2439
+  - train-2467
+  - train-2470
+  - train-2623
+  - train-2687
+  - train-2773
+  - train-2824
+  - train-411
+  - train-682
+  - train-703
+  - train-870
+  question: Reviews about drone deliveries
+  relevant: []
+  unsure: []
+q21:
+  not_relevant:
+  - train-1234
+  - train-1503
+  question: Is it good value for money?
+  relevant:
+  - train-1066
+  - train-1236
+  - train-1241
+  - train-1247
+  - train-1357
+  - train-1395
+  - train-1435
+  - train-1509
+  - train-1646
+  - train-1728
+  - train-238
+  - train-25
+  - train-2584
+  - train-2588
+  - train-2628
+  - train-2686
+  - train-2736
+  - train-2743
+  - train-2783
+  - train-2793
+  - train-2849
+  - train-2925
+  - train-390
+  - train-494
+  - train-522
+  - train-614
+  - train-748
+  unsure:
+  - train-225
+q22:
+  not_relevant:
+  - train-133
+  - train-2341
+  - train-2484
+  - train-2637
+  - train-2687
+  - train-448
+  - train-492
+  question: Complaints about rude or unfriendly employees
+  relevant:
+  - train-1594
+  - train-1642
+  - train-170
+  - train-1774
+  - train-1900
+  - train-1985
+  - train-2151
+  - train-224
+  - train-2335
+  - train-2437
+  - train-2524
+  - train-2553
+  - train-2554
+  - train-2774
+  - train-2867
+  - train-2987
+  - train-2993
+  - train-360
+  - train-383
+  - train-478
+  - train-72
+  - train-738
+  - train-909
+  unsure: []
+q23:
+  not_relevant:
+  - train-1661
+  - train-2433
+  - train-245
+  - train-2564
+  - train-2689
+  - train-2766
+  - train-2864
+  - train-2872
+  - train-34
+  - train-352
+  - train-436
+  - train-85
+  - train-878
+  question: Did people have to wait long to be served?
+  relevant:
+  - train-1369
+  - train-1510
+  - train-1596
+  - train-161
+  - train-1611
+  - train-2040
+  - train-2141
+  - train-2523
+  - train-363
+  - train-404
+  - train-448
+  - train-512
+  - train-518
+  - train-8
+  - train-956
+  unsure:
+  - train-2408
+  - train-979
+q24:
+  not_relevant:
+  - train-1199
+  - train-1657
+  - train-1762
+  - train-2328
+  - train-2728
+  - train-699
+  question: Which dishes do reviewers recommend?
+  relevant:
+  - train-1060
+  - train-1105
+  - train-1113
+  - train-1115
+  - train-1150
+  - train-1221
+  - train-1292
+  - train-1315
+  - train-1620
+  - train-1643
+  - train-1926
+  - train-212
+  - train-217
+  - train-2278
+  - train-2504
+  - train-2679
+  - train-2723
+  - train-2781
+  - train-2865
+  - train-2927
+  - train-47
+  - train-639
+  - train-74
+  - train-91
+  unsure: []
+q25:
+  not_relevant:
+  - train-1089
+  - train-1148
+  - train-1206
+  - train-1236
+  - train-130
+  - train-138
+  - train-1527
+  - train-1752
+  - train-1888
+  - train-1913
+  - train-1914
+  - train-1990
+  - train-2080
+  - train-2158
+  - train-2261
+  - train-2271
+  - train-2279
+  - train-2543
+  - train-2548
+  - train-26
+  - train-2941
+  - train-343
+  - train-400
+  - train-477
+  - train-542
+  - train-811
+  question: Is the gym clean?
+  relevant:
+  - train-1184
+  - train-1834
+  - train-1983
+  - train-606
+  unsure: []

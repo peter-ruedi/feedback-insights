@@ -309,18 +309,42 @@ footer a {
 
 /* ---- "waking up the server" banner ---- */
 .waking {
-  display: flex; gap: 14px; align-items: flex-start;
-  margin: 0 0 20px; padding: 14px 16px;
-  background: var(--accent-soft); border: 1px solid var(--accent); border-radius: var(--radius);
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  margin: 0 0 20px;
+  padding: 14px 16px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
 }
-.waking strong { display: block; color: var(--accent); font-variant-numeric: tabular-nums; }
-.waking p { margin: 2px 0 0; font-size: 0.9rem; color: var(--text); }
+.waking strong {
+  display: block;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.waking p {
+  margin: 2px 0 0;
+  font-size: 0.9rem;
+  color: var(--text);
+}
 .spinner {
-  flex: none; width: 20px; height: 20px; margin-top: 2px;
-  border: 3px solid var(--border); border-top-color: var(--accent); border-radius: 50%;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  border: 3px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
   animation: spin 0.8s linear infinite;
 }
-@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
-  .spinner { animation-duration: 2.4s; }
+  .spinner {
+    animation-duration: 2.4s;
+  }
 }

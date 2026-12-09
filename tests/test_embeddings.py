@@ -1,5 +1,7 @@
 """Embedding wrapper, with a fake model so the test needs no download."""
 
+from typing import ClassVar
+
 import numpy as np
 import pytest
 
@@ -14,7 +16,11 @@ class FakeModel:
     lengths, so both the order and the normalizing are tested.
     """
 
-    DIRECTIONS = {'a': {0: 2.0}, 'b': {1: 3.0}, 'c': {0: 3.0, 2: 4.0}}
+    DIRECTIONS: ClassVar[dict[str, dict[int, float]]] = {
+        'a': {0: 2.0},
+        'b': {1: 3.0},
+        'c': {0: 3.0, 2: 4.0},
+    }
 
     def __init__(self):
         self.calls = []

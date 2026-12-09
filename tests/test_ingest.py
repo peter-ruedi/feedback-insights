@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 
@@ -17,9 +17,8 @@ def test_skips_empty_and_short_comments():
         {'text': 'The pricing page was confusing to read.'},
     ]
     comments = list(parse_rows(rows))
-    assert [c.source_id for c in comments] == [
-        '3'
-    ]  # row number kept for idempotent reloads
+    # row number kept for idempotent reloads
+    assert [c.source_id for c in comments] == ['3']
 
 
 def test_uses_given_id_rating_and_date():
@@ -35,7 +34,7 @@ def test_uses_given_id_rating_and_date():
     )
     assert c.source_id == 'abc'
     assert c.rating == 4
-    assert c.created_at == datetime(2024, 5, 1, 12, tzinfo=timezone.utc)
+    assert c.created_at == datetime(2024, 5, 1, 12, tzinfo=UTC)
 
 
 def test_rejects_out_of_range_rating():

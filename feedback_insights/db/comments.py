@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Callable, Iterable, Sequence
+from collections.abc import Callable, Iterable, Sequence
 
 from ..models.feedback import Comment, DatasetStats, Hit
 
@@ -23,6 +23,7 @@ NEAREST_SQL = """
     SELECT id, body, rating, embedding <=> %(vec)s AS distance
     FROM comments
     WHERE embedding IS NOT NULL
+      AND (%(source)s::text IS NULL OR source = %(source)s)
     ORDER BY embedding <=> %(vec)s
     LIMIT %(k)s
 """
@@ -70,12 +71,19 @@ def set_embeddings(conn, rows: Sequence[tuple[int, object]]) -> None:
         cur.executemany(SET_EMBEDDING_SQL, [(vec, row_id) for row_id, vec in rows])
 
 
-def nearest(conn, vector, k: int = 20) -> list[Hit]:
-    """The k comments whose embeddings are closest to `vector`, nearest first."""
+def nearest(conn, vector, k: int = 20, source: str | None = None) -> list[Hit]:
+    """The k comments whose embeddings are closest to `vector`, nearest first.
+
+    With `source`, only that dataset is searched; the filter runs before the
+    LIMIT, so other datasets can't take places in the top k.
+    """
     import numpy as np
 
     with conn.cursor() as cur:
-        cur.execute(NEAREST_SQL, {'vec': np.asarray(vector, dtype=np.float32), 'k': k})
+        cur.execute(
+            NEAREST_SQL,
+            {'vec': np.asarray(vector, dtype=np.float32), 'k': k, 'source': source},
+        )
         return [
             Hit(id=r[0], body=r[1], rating=r[2], distance=float(r[3]))
             for r in cur.fetchall()

@@ -1,0 +1,109 @@
+# Eval questions for Feedback Insights.
+#
+# The relevance labels live in eval/labels.yaml, written by eval/label.py.
+# Comments are identified there by `source_id` (e.g. "train-1234"), which is the
+# same in every database (local, Docker, Neon), unlike the `id` column.
+#
+# Optional per question: `notes:` = your rule for what counts as relevant,
+# shown while labeling (e.g. "about a gym AND its cleanliness").
+#
+# Types:
+#   topic       common theme, many relevant comments expected
+#   specific    narrow topic, a handful expected
+#   business    non-restaurant businesses (the Yelp data covers all kinds)
+#   rare        few or no relevant comments: the system shouldn't pretend
+#   paraphrase  same need as another question, worded differently;
+#               results should overlap with the question in `paraphrase_of`
+
+source: yelp_review_full
+
+questions:
+  # ---- common topics -------------------------------------------------------
+  - id: q01
+    type: topic
+    question: What do people say about prices?
+  - id: q02
+    type: topic
+    question: Is the staff friendly?
+  - id: q03
+    type: topic
+    question: Complaints about waiting times
+  - id: q04
+    type: topic
+    question: What do people love about the food?
+  - id: q05
+    type: topic
+    question: Is the place clean?
+  - id: q06
+    type: topic
+    question: How is the atmosphere or decor?
+  - id: q07
+    type: topic
+    question: Are the portions big enough?
+  - id: q08
+    type: topic
+    question: How did the business handle complaints or mistakes?
+
+  # ---- narrower topics -----------------------------------------------------
+  - id: q09
+    type: specific
+    question: Is parking a problem?
+  - id: q10
+    type: specific
+    question: Are there good vegetarian or vegan options?
+  - id: q11
+    type: specific
+    question: Is it a good place to bring kids?
+  - id: q12
+    type: specific
+    question: What do people think of the drinks or cocktails?
+  - id: q13
+    type: specific
+    question: How is takeout or delivery?
+  - id: q14
+    type: specific
+    question: Is it too noisy to have a conversation?
+
+  # ---- other kinds of businesses -------------------------------------------
+  - id: q15
+    type: business
+    question: How was the haircut or salon experience?
+  - id: q16
+    type: business
+    question: Was the car repair shop honest about the work and price?
+  - id: q17
+    type: business
+    question: What do guests say about the hotel rooms?
+  - id: q18
+    type: business
+    question: How was the experience at the doctor's or dentist's office?
+  - id: q25
+    type: business
+    question: Is the gym clean?
+    notes: relevant only if about a gym AND cleanliness (hygiene, smell, equipment, locker rooms)
+
+  # ---- rare: few or none expected ------------------------------------------
+  - id: q19
+    type: rare
+    question: Did anyone pay with cryptocurrency?
+  - id: q20
+    type: rare
+    question: Reviews about drone deliveries
+
+  # ---- paraphrases ---------------------------------------------------------
+  - id: q21
+    type: paraphrase
+    paraphrase_of: q01
+    question: Is it good value for money?
+  - id: q22
+    type: paraphrase
+    paraphrase_of: q02
+    question: Complaints about rude or unfriendly employees
+  - id: q23
+    type: paraphrase
+    paraphrase_of: q03
+    question: Did people have to wait long to be served?
+  - id: q24
+    type: paraphrase
+    paraphrase_of: q04
+    question: Which dishes do reviewers recommend?

@@ -9,8 +9,8 @@ from pathlib import Path
 import pytest
 
 pytest.importorskip('mcp')
-from mcp import ClientSession, StdioServerParameters  # noqa: E402
-from mcp.client.stdio import stdio_client  # noqa: E402
+from mcp import ClientSession, StdioServerParameters
+from mcp.client.stdio import stdio_client
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -26,11 +26,13 @@ async def _session_run(fn, server_script, timeout):
         args=[str(ROOT / 'tests' / server_script)],
         env={**os.environ, 'PYTHONPATH': str(ROOT)},
     )
-    async with asyncio.timeout(timeout):
-        async with stdio_client(params) as (read, write):
-            async with ClientSession(read, write) as session:
-                await session.initialize()
-                return await fn(session)
+    async with (
+        asyncio.timeout(timeout),
+        stdio_client(params) as (read, write),
+        ClientSession(read, write) as session,
+    ):
+        await session.initialize()
+        return await fn(session)
 
 
 def run(fn, server_script='fake_mcp_server.py', timeout=SESSION_TIMEOUT_S):

@@ -21,7 +21,7 @@ export default function App() {
   const [requestId, setRequestId] = useState(0); // restarts the counter for each new question
   const inFlight = useRef<AbortController | null>(null);
 
- // While a request is running, count the seconds. Date.now() stays inside the
+  // While a request is running, count the seconds. Date.now() stays inside the
   // effect (not render), as the React Compiler lint rules require.
   useEffect(() => {
     if (!loading) return;

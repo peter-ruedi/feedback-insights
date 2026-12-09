@@ -35,14 +35,18 @@ def conn():
         register_vector(c)
         # A temp table named `comments` shadows the real one for this session only.
         c.execute("""CREATE TEMP TABLE comments (
-            id BIGINT PRIMARY KEY, body TEXT, rating SMALLINT, embedding vector(384))""")
+            id BIGINT PRIMARY KEY, source TEXT NOT NULL DEFAULT 'yelp',
+            body TEXT, rating SMALLINT, embedding vector(384))""")
         rows = [
             (1, 'about prices', 2, unit(1, 0)),
             (2, 'mostly prices', 3, unit(0.9, 0.1)),
             (3, 'about service', 5, unit(0, 1)),
             (4, 'not embedded yet', 4, None),
         ]
-        c.cursor().executemany('INSERT INTO comments VALUES (%s, %s, %s, %s)', rows)
+        c.cursor().executemany(
+            'INSERT INTO comments (id, body, rating, embedding) VALUES (%s, %s, %s, %s)',
+            rows,
+        )
         yield c
 
 
@@ -62,9 +66,20 @@ def test_respects_k_and_skips_rows_without_embeddings(conn):
 
 def test_stats_counts_totals_and_ratings(conn):
 
-    conn.execute("ALTER TABLE comments ADD COLUMN source TEXT DEFAULT 'test'")
     stats = comments_db.stats(conn)
     assert stats.total_comments == 4
     assert stats.embedded_comments == 3
     assert stats.by_rating == {'2': 1, '3': 1, '4': 1, '5': 1}
-    assert stats.sources == ['test']
+    assert stats.sources == ['yelp']
+
+
+def test_source_filter_applies_before_the_limit(conn):
+    from feedback_insights.db.comments import nearest
+
+    # the two nearest to unit(1, 0)
+    conn.execute("UPDATE comments SET source = 'other' WHERE id IN (1, 2)")
+
+    # all sources: other wins
+    assert [h.id for h in nearest(conn, unit(1, 0), k=2)] == [1, 2]
+    # only yelp, still up to k
+    assert [h.id for h in nearest(conn, unit(1, 0), k=2, source='yelp')] == [3]

@@ -18,7 +18,8 @@ from dataclasses import asdict
 from mcp.server import MCPServer
 
 from . import config
-from .db import comments as comments_db, connect
+from .db import comments as comments_db
+from .db import connect
 from .models.mcp import Comment, SearchResult, Stats
 
 logging.basicConfig(
@@ -108,10 +109,11 @@ command (or, if there is none, ask me what I want to know).
 
 
 def main() -> None:
+    # Log host/db only, never the password.
     log.info(
         'feedback-insights MCP server starting (database: %s)',
         config.DATABASE_URL.rsplit('@', 1)[-1],
-    )  # host/db only, no password
+    )
     mcp.run(transport='stdio')
 
 
