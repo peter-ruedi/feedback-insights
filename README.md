@@ -147,6 +147,7 @@ Optional: set `ANTHROPIC_API_KEY` in `.env` and `/ask` also returns Claude-writt
 - **Consistent numbers:** `feedback_stats` reads all its counts in one SQL statement, so they come from one database snapshot even while data is loading.
 - **Safe to re-run:** loading skips comments already stored (`ON CONFLICT DO NOTHING`, counted with `rowcount`); embedding only picks up comments without a vector, and stops with an error rather than looping if the model returns the wrong number of vectors.
 - **Tested at the protocol level:** CI starts the MCP server over stdio and calls it like Claude does, with a deadline so a hung server fails fast.
+- **Least-privilege database access.** The public API connects to Neon as `feedback_reader`, a role that can only `SELECT` from `comments`, with read-only transactions and a 10-second statement timeout. Ingestion and embedding run locally with the owner role. Even a bug in the API can't change or delete data.
 
 ## What I learned
 
