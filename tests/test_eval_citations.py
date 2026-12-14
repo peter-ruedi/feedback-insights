@@ -616,6 +616,7 @@ def test_a_retry_keeps_both_streams_and_each_record_names_its_own(
         }
 
     monkeypatch.setattr(collect, 'ask_claude', fake_ask)
+    monkeypatch.setattr(collect, 'check_auth', lambda workdir: None)  # no claude needed
     collect.main(['--name', 'baseline'])  # fails
     collect.main(['--name', 'baseline'])  # retried
 
