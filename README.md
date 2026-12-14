@@ -26,6 +26,28 @@ flowchart LR
 3. **Two ways in, one core:** the web page calls the FastAPI `/ask` endpoint; Claude calls the MCP server's tools. Both use the same search code. The browser doesn't go through MCP: MCP is a protocol between an AI app and its tools, so a web page simply uses HTTP. For the page to use the MCP server, the backend would need its own AI client calling it, which means paying for Claude on every visitor's question.
 4. **Generation:** Claude reads the retrieved comments and groups them into themes with cited comment IDs and quotes.
 
+## Evaluation
+
+Retrieval is measured against **25 hand-labeled questions** ([`eval/questions.yaml`](eval/questions.yaml)): common topics, narrow ones, non-restaurant businesses, unanswerable ones, and paraphrase pairs. For each question I judged the top 30 search results as relevant or not, shuffled and without their rank or score, so the system's ranking couldn't sway the labels ([`eval/label.py`](eval/label.py)).
+
+| Metric | Score | Meaning |
+| --- | --- | --- |
+| MRR | 0.96 | The first result is relevant on 23 of 25 questions |
+| Precision@10 | 0.79 | About 8 of the top 10 results are relevant |
+| Recall@20 | 0.86 | Share of relevant comments found, out of what fits in the top 20 |
+| R-precision | 0.77 | Relevant comments mostly outrank irrelevant ones |
+| Hit@10 | 1.00 | Every answerable question gets a relevant result in the top 10 |
+
+```bash
+make eval        # scores search against the labels; details in eval/run_retrieval.py
+```
+
+What it showed:
+
+- **Broad topics are near-perfect; compound or abstract ones are weaker.** Staff, prices and salons score 0.96–0.97 R-precision; "Was the car repair shop honest?" scores 0.44, and "How did the business handle complaints?" 0.56. A single embedding blends two conditions into one direction.
+- **A similarity cut-off can't detect unanswerable questions.** The best match for "drone deliveries" (nothing relevant) scores 0.44, higher than the best match for "Is it too noisy?" (12 relevant comments, 0.42).
+- **Wording changes which comments you get, not their quality.** Two phrasings of "how do staff treat customers?" share only 1 of their top 10 results, yet both score 0.97 R-precision: each surfaces a different subset of the 29 relevant comments.
+
 ## Tech stack
 
 | Layer | Tools |
@@ -35,7 +57,7 @@ flowchart LR
 | Embeddings | fastembed (ONNX) running the `all-MiniLM-L6-v2` model (384 dims) |
 | AI integration | MCP Python SDK v2 (tools + a prompt) |
 | Frontend | React, TypeScript, Vite |
-| Quality | pytest, GitHub Actions (incl. a real pgvector database and an MCP protocol test over stdio) |
+| Quality | pytest, GitHub Actions (incl. a real pgvector database and an MCP protocol test over stdio); a hand-labeled retrieval eval |
 | Hosting | Render (API and page), Neon (database) |
 
 ## Use it with Claude
@@ -131,13 +153,15 @@ Optional: set `ANTHROPIC_API_KEY` in `.env` and `/ask` also returns Claude-writt
 - Retrieval shapes the answer: searching "service" mostly returns complaints, because people describe bad service in more detail. "Most comments are negative" describes the retrieved comments, not the dataset.
 - With MCP, the tool descriptions are the interface: Claude chooses tools by reading their docstrings.
 - Free hosting is a design constraint: memory limits drove the switch to ONNX, and cold starts needed a "waking up" message in the page.
+- My first recall@10 averaged only 0.44, but that was the metric, not the search: for questions with more relevant comments than fit in a top 10, even a perfect result scored low (10 of 28 = 0.36). Dividing by what could fit raised the average to 0.82.
 
 ## What's next
 
-- An evaluation set: 10 questions with expected answers and a script that scores them
+- Hybrid search (vectors plus Postgres keyword search) for compound questions, judged by the eval
+- Citation checks: verify that every quote Claude cites really appears in the comment
 - Filters by date or rating before the vector search
 - Loading new comments through a background worker
 
 ## Built with Claude Code
 
-I built this with Claude Code, reviewing each change as I would a teammate's pull request.
+I built this with Claude Code, reviewed by me and CodeRabbit :)
