@@ -27,15 +27,17 @@ import argparse
 import json
 import sys
 from collections.abc import Callable
-from datetime import date
+from datetime import datetime
 from pathlib import Path
 from statistics import mean
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from label import load_labels, load_questions
-
 RESULTS_DIR = Path(__file__).resolve().parent / 'results'
 SEARCH_K = 20  # deepest cut-off used below
+
+
+def today() -> str:
+    """Today's local date as YYYY-MM-DD (timezone-aware, for result file names)."""
+    return datetime.now().astimezone().date().isoformat()
 
 
 # ---- metrics (pure, tested) -----------------------------------------------------
@@ -207,8 +209,8 @@ def make_search(source: str) -> Callable[[str, int], list[tuple[str, float]]]:
 
 def report(result: dict) -> str:
     header = (
-        f'  {"id":<5} {"P@5":>5} {"P@10":>5} {"R@10":>5} {"R@20":>5} {"R-P":>5} {"MRR":>5} {"sim":>5} '
-        f'{"rel":>4} {"new":>4}  question'
+        f'  {"id":<5} {"P@5":>5} {"P@10":>5} {"R@10":>5} {"R@20":>5} {"R-P":>5} '
+        f'{"MRR":>5} {"sim":>5} {"rel":>4} {"new":>4}  question'
     )
     lines = [header]
     for qid, r in result['per_question'].items():
@@ -256,6 +258,9 @@ def report(result: dict) -> str:
 
 
 def main(argv: list[str] | None = None) -> None:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from label import load_labels, load_questions
+
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument(
         '--save', metavar='NAME', help='save results as eval/results/<date>-NAME.json'
@@ -273,13 +278,13 @@ def main(argv: list[str] | None = None) -> None:
     result['settings'] = {
         'embedding_model': config.EMBEDDING_MODEL,
         'search_k': SEARCH_K,
-        'date': date.today().isoformat(),
+        'date': today(),
     }
     print(report(result))
 
     if args.save:
         RESULTS_DIR.mkdir(exist_ok=True)
-        path = RESULTS_DIR / f'{date.today().isoformat()}-{args.save}.json'
+        path = RESULTS_DIR / f'{today()}-{args.save}.json'
         path.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
         print(
             f'\n  Saved {path.relative_to(Path.cwd()) if path.is_relative_to(Path.cwd()) else path}'
