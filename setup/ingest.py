@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import re
 from collections.abc import Iterable, Iterator
 from datetime import datetime
 from pathlib import Path
@@ -19,9 +20,29 @@ from feedback_insights.models.feedback import Comment
 MIN_CHARS = 20  # skip one-word comments; they add noise to retrieval
 
 
-def _clean(text: str) -> str:
-    # Some datasets escape newlines as literal "\n"; collapse all whitespace.
-    return ' '.join(text.replace('\\n', ' ').split())
+# Backslash escapes as JSON writes them. A run of \uXXXX is matched whole, so an
+# emoji written as two (a UTF-16 surrogate pair) decodes to one character.
+_ESCAPE = re.compile(r'(?:\\u[0-9a-fA-F]{4})+|\\(.)', re.DOTALL)
+_SIMPLE = {'n': '\n', 't': '\t', 'r': '\r', '"': '"', '\\': '\\', '/': '/'}
+
+
+def _unescape(match: re.Match) -> str:
+    if match.group(1) is None:  # \uXXXX, one or more
+        units = bytes.fromhex(match.group(0).replace('\\u', ''))
+        return units.decode('utf-16-be', errors='replace')
+    char = match.group(1)
+    return _SIMPLE.get(char, '\\' + char)  # unknown escapes stay as they were
+
+
+def clean_text(text: str) -> str:
+    """Decode the backslash escapes some datasets store literally, then collapse
+    all whitespace to single spaces.
+
+    The Yelp data has \\" for quotation marks, \\n for line breaks, \\u00e9 for
+    accented letters and \\\\ for a backslash. It's one pass from left to
+    right, so \\\\n is a backslash followed by "n", not a line break.
+    """
+    return ' '.join(_ESCAPE.sub(_unescape, text).split())
 
 
 def _parse_rating(value: str | None) -> int | None:
@@ -46,7 +67,7 @@ def parse_rows(rows: Iterable[dict[str, str]]) -> Iterator[Comment]:
     file is idempotent.
     """
     for n, row in enumerate(rows, start=1):
-        body = _clean(row.get('text') or '')
+        body = clean_text(row.get('text') or '')
         if len(body) < MIN_CHARS:
             continue
         yield Comment(

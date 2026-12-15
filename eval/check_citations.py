@@ -47,8 +47,12 @@ _TRANSLATE = str.maketrans(
 
 
 def normalize(text: str) -> str:
-    """Unify quotes, dashes, spacing and letter case; keep the words."""
-    text = text.translate(_TRANSLATE).replace('\\n', ' ')
+    """Unify quotes, dashes, spacing and letter case; keep the words.
+
+    The Yelp data escapes newlines as a literal \\n and quotation marks as \\",
+    which Claude quotes as a plain space and ".
+    """
+    text = text.translate(_TRANSLATE).replace('\\n', ' ').replace('\\"', '"')
     return ' '.join(text.split()).casefold()
 
 

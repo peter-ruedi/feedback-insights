@@ -1,5 +1,6 @@
 q01:
   not_relevant:
+  - train-1388
   - train-1503
   - train-670
   question: What do people say about prices?
@@ -35,6 +36,7 @@ q01:
   unsure: []
 q02:
   not_relevant:
+  - train-2430
   - train-492
   question: Is the staff friendly?
   relevant:
@@ -71,6 +73,7 @@ q02:
 q03:
   not_relevant:
   - train-2433
+  - train-2663
   - train-34
   question: Complaints about waiting times
   relevant:
@@ -82,6 +85,7 @@ q03:
   - train-1399
   - train-142
   - train-1510
+  - train-154
   - train-1611
   - train-1625
   - train-1813
@@ -109,6 +113,7 @@ q04:
   - train-1521
   - train-1672
   - train-1831
+  - train-1859
   - train-1890
   - train-2735
   - train-2818
@@ -135,6 +140,7 @@ q04:
   - train-2632
   - train-354
   - train-449
+  - train-460
   - train-684
   - train-804
   unsure: []
@@ -171,6 +177,7 @@ q05:
   - train-471
   - train-477
   - train-596
+  - train-877
   - train-886
   unsure: []
 q06:
@@ -181,6 +188,7 @@ q06:
   - train-2604
   - train-554
   - train-880
+  - train-906
   question: How is the atmosphere or decor?
   relevant:
   - train-1224
@@ -222,7 +230,9 @@ q07:
   - train-460
   - train-740
   - train-756
+  - train-891
   - train-923
+  - train-949
   question: Are the portions big enough?
   relevant:
   - train-1012
@@ -235,7 +245,9 @@ q07:
   - train-1696
   - train-1702
   - train-1763
+  - train-1907
   - train-1923
+  - train-2052
   - train-213
   - train-2325
   - train-286
@@ -261,6 +273,7 @@ q08:
   relevant:
   - train-1426
   - train-1642
+  - train-1691
   - train-1794
   - train-1968
   - train-1995
@@ -270,10 +283,12 @@ q08:
   - train-2335
   - train-2587
   - train-2654
+  - train-2785
   - train-2815
   - train-2888
   - train-2999
   - train-360
+  - train-650
   - train-665
   - train-677
   - train-953
@@ -307,6 +322,7 @@ q09:
   - train-274
   - train-2878
   - train-2909
+  - train-2948
   - train-410
   - train-532
   - train-631
@@ -336,6 +352,7 @@ q10:
   - train-1293
   - train-1294
   - train-1592
+  - train-1757
   - train-2153
   - train-2323
   - train-2454
@@ -350,6 +367,7 @@ q10:
   - train-607
 q11:
   not_relevant:
+  - train-112
   - train-1129
   - train-1223
   - train-1303
@@ -448,6 +466,7 @@ q13:
   - train-1967
   - train-2182
   - train-2568
+  - train-2574
   - train-2824
   - train-411
   - train-559
@@ -459,11 +478,13 @@ q14:
   - train-1104
   - train-1134
   - train-138
+  - train-1401
   - train-226
   - train-2335
   - train-2355
   - train-2473
   - train-2527
+  - train-2531
   - train-2548
   - train-267
   - train-2906
@@ -588,6 +609,7 @@ q17:
   - train-315
   - train-420
   - train-462
+  - train-534
   - train-555
   - train-79
   - train-795
@@ -606,6 +628,7 @@ q18:
   - train-2138
   - train-2156
   - train-230
+  - train-2334
   - train-2957
   - train-328
   - train-432
@@ -651,15 +674,18 @@ q19:
   - train-264
   - train-2669
   - train-2743
+  - train-2793
   - train-2831
   - train-2890
   - train-406
+  - train-446
   - train-516
   - train-560
   - train-748
   - train-760
   - train-768
   - train-878
+  - train-996
   question: Did anyone pay with cryptocurrency?
   relevant: []
   unsure: []
@@ -677,6 +703,7 @@ q20:
   - train-1672
   - train-1703
   - train-1781
+  - train-1967
   - train-1968
   - train-1988
   - train-2057
@@ -687,6 +714,7 @@ q20:
   - train-2439
   - train-2467
   - train-2470
+  - train-2568
   - train-2623
   - train-2687
   - train-2773
@@ -718,9 +746,11 @@ q21:
   - train-25
   - train-2584
   - train-2588
+  - train-2590
   - train-2628
   - train-2686
   - train-2736
+  - train-2737
   - train-2743
   - train-2783
   - train-2793
@@ -757,6 +787,7 @@ q22:
   - train-2524
   - train-2553
   - train-2554
+  - train-2587
   - train-2774
   - train-2867
   - train-2987
@@ -792,6 +823,7 @@ q23:
   - train-1611
   - train-2040
   - train-2141
+  - train-2502
   - train-2523
   - train-363
   - train-404
@@ -800,12 +832,14 @@ q23:
   - train-518
   - train-8
   - train-956
+  - train-983
   unsure:
   - train-2408
   - train-979
 q24:
   not_relevant:
   - train-1199
+  - train-1566
   - train-1657
   - train-1762
   - train-2328
@@ -827,6 +861,7 @@ q24:
   - train-212
   - train-217
   - train-2278
+  - train-2346
   - train-2504
   - train-2679
   - train-2723
@@ -836,6 +871,8 @@ q24:
   - train-47
   - train-639
   - train-74
+  - train-745
+  - train-827
   - train-91
   unsure: []
 q25:
@@ -854,6 +891,7 @@ q25:
   - train-1990
   - train-2080
   - train-2158
+  - train-2229
   - train-2261
   - train-2271
   - train-2279
@@ -866,6 +904,7 @@ q25:
   - train-477
   - train-542
   - train-811
+  - train-877
   question: Is the gym clean?
   relevant:
   - train-1184
@@ -882,6 +921,7 @@ q26:
   - train-1201
   - train-126
   - train-133
+  - train-1391
   - train-1457
   - train-1611
   - train-1642
@@ -919,6 +959,7 @@ q27:
   - train-2774
   question: Do customers complain about slow service or long waits?
   relevant:
+  - train-1169
   - train-133
   - train-1369
   - train-142

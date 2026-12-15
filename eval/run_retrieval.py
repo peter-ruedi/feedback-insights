@@ -261,6 +261,8 @@ def main(argv: list[str] | None = None) -> None:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from label import load_labels, load_questions
 
+    from feedback_insights import config
+
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument(
         '--save', metavar='NAME', help='save results as eval/results/<date>-NAME.json'
@@ -271,8 +273,6 @@ def main(argv: list[str] | None = None) -> None:
     labels = load_labels()
     if not labels:
         sys.exit('No labels yet: run eval/label.py first.')
-
-    from feedback_insights import config
 
     result = evaluate(questions, labels, make_search(source))
     result['settings'] = {

@@ -424,6 +424,9 @@ def done_ids(path: Path) -> set[str]:
 
 
 def main(argv: list[str] | None = None) -> None:
+    sys.path.insert(0, str(EVAL_DIR))
+    from label import load_questions
+
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument(
         '--only', nargs='+', metavar='ID', help='only these question ids'
@@ -432,9 +435,6 @@ def main(argv: list[str] | None = None) -> None:
         '--name', default='answers', help='output file eval/answers/<name>.jsonl'
     )
     args = parser.parse_args(argv)
-
-    sys.path.insert(0, str(EVAL_DIR))
-    from label import load_questions
 
     _source, questions = load_questions()
     if args.only:

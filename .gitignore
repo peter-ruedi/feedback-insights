@@ -7,3 +7,9 @@ data/*.csv
 .model_cache/
 
 /.vscode/settings.json
+
+# eval: keep the named answer sets, not the debug output
+eval/answers/raw/
+eval/answers/*.log
+eval/answers/trial.jsonl
+eval/answers/*.lock

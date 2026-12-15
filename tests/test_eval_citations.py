@@ -59,6 +59,23 @@ def test_quote_in_comment(quote, expected):
     assert check.quote_in_comment(quote, BODY) == expected
 
 
+# The Yelp data stores quotation marks inside a review as \" (a backslash and a quote).
+ESCAPED = r'No greeting, no \"how can I help you\"....and when you ask it bothers them.'
+
+
+@pytest.mark.parametrize(
+    ('quote', 'expected'),
+    [
+        ('no "how can I help you"....and when you ask', 'normalized'),
+        ('no “how can I help you”....and when you ask', 'normalized'),  # curly
+        (r'no \"how can I help you\"', 'exact'),  # quoted with the backslashes
+        ('no "how can I help me"', 'missing'),  # still has to be the same words
+    ],
+)
+def test_escaped_quotation_marks_in_the_data(quote, expected):
+    assert check.quote_in_comment(quote, ESCAPED) == expected
+
+
 # ---- reading the stream -------------------------------------------------------------------
 
 

@@ -1,0 +1,456 @@
+{
+  "summary": {
+    "answers": 27,
+    "failed_runs": 0,
+    "cited_ids": 627,
+    "ids_existing": 627,
+    "ids_retrieved": 627,
+    "quotes": 211,
+    "quotes_exact": 197,
+    "quotes_normalized": 10,
+    "quotes_missing": 4,
+    "quote_accuracy": 0.981,
+    "answers_without_problems": 24
+  },
+  "answers": [
+    {
+      "id": "q01",
+      "question": "What do people say about prices?",
+      "failed": false,
+      "error": null,
+      "themes": 4,
+      "cited": 39,
+      "cited_existing": 39,
+      "cited_retrieved": 39,
+      "quotes": {
+        "exact": 8,
+        "normalized": 0,
+        "missing": 0
+      },
+      "problems": []
+    },
+    {
+      "id": "q02",
+      "question": "Is the staff friendly?",
+      "failed": false,
+      "error": null,
+      "themes": 4,
+      "cited": 30,
+      "cited_existing": 30,
+      "cited_retrieved": 30,
+      "quotes": {
+        "exact": 8,
+        "normalized": 0,
+        "missing": 0
+      },
+      "problems": []
+    },
+    {
+      "id": "q03",
+      "question": "Complaints about waiting times",
+      "failed": false,
+      "error": null,
+      "themes": 5,
+      "cited": 28,
+      "cited_existing": 28,
+      "cited_retrieved": 28,
+      "quotes": {
+        "exact": 10,
+        "normalized": 0,
+        "missing": 0
+      },
+      "problems": []
+    },
+    {
+      "id": "q04",
+      "question": "What do people love about the food?",
+      "failed": false,
+      "error": null,
+      "themes": 5,
+      "cited": 30,
+      "cited_existing": 30,
+      "cited_retrieved": 30,
+      "quotes": {
+        "exact": 9,
+        "normalized": 1,
+        "missing": 0
+      },
+      "problems": []
+    },
+    {
+      "id": "q05",
+      "question": "Is the place clean?",
+      "failed": false,
+      "error": null,
+      "themes": 4,
+      "cited": 31,
+      "cited_existing": 31,
+      "cited_retrieved": 31,
+      "quotes": {
+        "exact": 8,
+        "normalized": 0,
+        "missing": 0
+      },
+      "problems": []
+    },
+    {
+      "id": "q06",
+      "question": "How is the atmosphere or decor?",
+      "failed": false,
+      "error": null,
+      "themes": 4,
+      "cited": 32,
+      "cited_existing": 32,
+      "cited_retrieved": 32,
+      "quotes": {
+        "exact": 8,
+        "normalized": 0,
+        "missing": 0
+      },
+      "problems": []
+    },
+    {
+      "id": "q07",
+      "question": "Are the portions big enough?",
+      "failed": false,
+      "error": null,
+      "themes": 4,
+      "cited": 26,
+      "cited_existing": 26,
+      "cited_retrieved": 26,
+      "quotes": {
+        "exact": 8,
+        "normalized": 0,
+        "missing": 0
+      },
+      "problems": []
+    },
+    {
+      "id": "q08",
+      "question": "How did the business handle complaints or mistakes?",
+      "failed": false,
+      "error": null,
+      "themes": 5,
+      "cited": 30,
+      "cited_existing": 30,
+      "cited_retrieved": 30,
+      "quotes": {
+        "exact": 9,
+        "normalized": 1,
+        "missing": 0
+      },
+      "problems": []
+    },
+    {
+      "id": "q09",
+      "question": "Is parking a problem?",
+      "failed": false,
+      "error": null,
+      "themes": 5,
+      "cited": 23,
+      "cited_existing": 23,
+      "cited_retrieved": 23,
+      "quotes": {
+        "exact": 10,
+        "normalized": 0,
+        "missing": 0
+      },
+      "problems": []
+    },
+    {
+      "id": "q10",
+      "question": "Are there good vegetarian or vegan options?",
+      "failed": false,
+      "error": null,
+      "themes": 4,
+      "cited": 18,
+      "cited_existing": 18,
+      "cited_retrieved": 18,
+      "quotes": {
+        "exact": 7,
+        "normalized": 1,
+        "missing": 0
+      },
+      "problems": []
+    },
+    {
+      "id": "q11",
+      "question": "Is it a good place to bring kids?",
+      "failed": false,
+      "error": null,
+      "themes": 4,
+      "cited": 20,
+      "cited_existing": 20,
+      "cited_retrieved": 20,
+      "quotes": {
+        "exact": 7,
+        "normalized": 0,
+        "missing": 1
+      },
+      "problems": [
+        "quote not found in comment 1265: \"Not kid friendly, no strollers allowed unless you are a guest and the \"elegant\" \""
+      ]
+    },
+    {
+      "id": "q12",
+      "question": "What do people think of the drinks or cocktails?",
+      "failed": false,
+      "error": null,
+      "themes": 4,
+      "cited": 25,
+      "cited_existing": 25,
+      "cited_retrieved": 25,
+      "quotes": {
+        "exact": 8,
+        "normalized": 0,
+        "missing": 0
+      },
+      "problems": []
+    },
+    {
+      "id": "q13",
+      "question": "How is takeout or delivery?",
+      "failed": false,
+      "error": null,
+      "themes": 4,
+      "cited": 13,
+      "cited_existing": 13,
+      "cited_retrieved": 13,
+      "quotes": {
+        "exact": 7,
+        "normalized": 0,
+        "missing": 1
+      },
+      "problems": [
+        "quote not found in comment 1060: \"it took her an additional 10 minutes before i got my actual order packed.\""
+      ]
+    },
+    {
+      "id": "q14",
+      "question": "Is it too noisy to have a conversation?",
+      "failed": false,
+      "error": null,
+      "themes": 4,
+      "cited": 17,
+      "cited_existing": 17,
+      "cited_retrieved": 17,
+      "quotes": {
+        "exact": 8,
+        "normalized": 0,
+        "missing": 0
+      },
+      "problems": []
+    },
+    {
+      "id": "q15",
+      "question": "How was the haircut or salon experience?",
+      "failed": false,
+      "error": null,
+      "themes": 4,
+      "cited": 20,
+      "cited_existing": 20,
+      "cited_retrieved": 20,
+      "quotes": {
+        "exact": 8,
+        "normalized": 0,
+        "missing": 0
+      },
+      "problems": []
+    },
+    {
+      "id": "q16",
+      "question": "Was the car repair shop honest about the work and price?",
+      "failed": false,
+      "error": null,
+      "themes": 4,
+      "cited": 11,
+      "cited_existing": 11,
+      "cited_retrieved": 11,
+      "quotes": {
+        "exact": 7,
+        "normalized": 1,
+        "missing": 0
+      },
+      "problems": []
+    },
+    {
+      "id": "q17",
+      "question": "What do guests say about the hotel rooms?",
+      "failed": false,
+      "error": null,
+      "themes": 4,
+      "cited": 22,
+      "cited_existing": 22,
+      "cited_retrieved": 22,
+      "quotes": {
+        "exact": 7,
+        "normalized": 1,
+        "missing": 0
+      },
+      "problems": []
+    },
+    {
+      "id": "q18",
+      "question": "How was the experience at the doctor's or dentist's office?",
+      "failed": false,
+      "error": null,
+      "themes": 4,
+      "cited": 17,
+      "cited_existing": 17,
+      "cited_retrieved": 17,
+      "quotes": {
+        "exact": 8,
+        "normalized": 0,
+        "missing": 0
+      },
+      "problems": []
+    },
+    {
+      "id": "q25",
+      "question": "Is the gym clean?",
+      "failed": false,
+      "error": null,
+      "themes": 3,
+      "cited": 5,
+      "cited_existing": 5,
+      "cited_retrieved": 5,
+      "quotes": {
+        "exact": 4,
+        "normalized": 1,
+        "missing": 0
+      },
+      "problems": []
+    },
+    {
+      "id": "q19",
+      "question": "Did anyone pay with cryptocurrency?",
+      "failed": false,
+      "error": null,
+      "themes": 0,
+      "cited": 0,
+      "cited_existing": 0,
+      "cited_retrieved": 0,
+      "quotes": {
+        "exact": 0,
+        "normalized": 0,
+        "missing": 0
+      },
+      "problems": []
+    },
+    {
+      "id": "q20",
+      "question": "Reviews about drone deliveries",
+      "failed": false,
+      "error": null,
+      "themes": 0,
+      "cited": 0,
+      "cited_existing": 0,
+      "cited_retrieved": 0,
+      "quotes": {
+        "exact": 0,
+        "normalized": 0,
+        "missing": 0
+      },
+      "problems": []
+    },
+    {
+      "id": "q21",
+      "question": "Is it good value for money?",
+      "failed": false,
+      "error": null,
+      "themes": 4,
+      "cited": 37,
+      "cited_existing": 37,
+      "cited_retrieved": 37,
+      "quotes": {
+        "exact": 7,
+        "normalized": 1,
+        "missing": 0
+      },
+      "problems": []
+    },
+    {
+      "id": "q26",
+      "question": "How do the employees treat customers?",
+      "failed": false,
+      "error": null,
+      "themes": 5,
+      "cited": 40,
+      "cited_existing": 40,
+      "cited_retrieved": 40,
+      "quotes": {
+        "exact": 7,
+        "normalized": 1,
+        "missing": 2
+      },
+      "problems": [
+        "quote not found in comment 478: \"Every single time I stop in there is no greeting, no \"how can I help you\"....and\"",
+        "quote not found in comment 1772: \"Even when I pull up to the drive through window I receive a look of disgust, lik\""
+      ]
+    },
+    {
+      "id": "q27",
+      "question": "Do customers complain about slow service or long waits?",
+      "failed": false,
+      "error": null,
+      "themes": 4,
+      "cited": 36,
+      "cited_existing": 36,
+      "cited_retrieved": 36,
+      "quotes": {
+        "exact": 8,
+        "normalized": 0,
+        "missing": 0
+      },
+      "problems": []
+    },
+    {
+      "id": "q22",
+      "question": "Complaints about rude or unfriendly employees",
+      "failed": false,
+      "error": null,
+      "themes": 4,
+      "cited": 28,
+      "cited_existing": 28,
+      "cited_retrieved": 28,
+      "quotes": {
+        "exact": 7,
+        "normalized": 1,
+        "missing": 0
+      },
+      "problems": []
+    },
+    {
+      "id": "q23",
+      "question": "Did people have to wait long to be served?",
+      "failed": false,
+      "error": null,
+      "themes": 5,
+      "cited": 32,
+      "cited_existing": 32,
+      "cited_retrieved": 32,
+      "quotes": {
+        "exact": 9,
+        "normalized": 1,
+        "missing": 0
+      },
+      "problems": []
+    },
+    {
+      "id": "q24",
+      "question": "Which dishes do reviewers recommend?",
+      "failed": false,
+      "error": null,
+      "themes": 5,
+      "cited": 17,
+      "cited_existing": 17,
+      "cited_retrieved": 17,
+      "quotes": {
+        "exact": 10,
+        "normalized": 0,
+        "missing": 0
+      },
+      "problems": []
+    }
+  ]
+}
