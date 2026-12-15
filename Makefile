@@ -3,6 +3,10 @@
 VENV ?= .venv
 PYTHON ?= $(if $(wildcard $(VENV)/bin/python),$(VENV)/bin/python,python)
 
+# huggingface_hub (used by fastembed) otherwise fetches huggingface.co/api/agent-harnesses
+# to tag requests with the AI agent running the process. Model downloads still work.
+export HF_HUB_DISABLE_TELEMETRY := 1
+
 .PHONY: api dev test lint format embed eval
 
 api:
