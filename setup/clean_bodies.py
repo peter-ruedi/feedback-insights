@@ -26,7 +26,11 @@ from feedback_insights.db import connect
 from setup.ingest import read_csv
 
 STORED_SQL = 'SELECT id, source_id, body FROM comments WHERE source = %s'
-UPDATE_SQL = 'UPDATE comments SET body = %s, embedding = NULL WHERE id = %s'
+# Only if the body is still the one we read: nothing else rewrites bodies
+# today (ingest skips stored rows), but a future writer's newer text must win.
+UPDATE_SQL = (
+    'UPDATE comments SET body = %s, embedding = NULL WHERE id = %s AND body = %s'
+)
 
 Change = tuple[int, str, str]  # (comment id, stored body, body from the CSV)
 
@@ -38,10 +42,18 @@ def stored_bodies(conn, source: str) -> list[tuple[int, str, str]]:
         return cur.fetchall()
 
 
-def update_bodies(conn, found: Iterable[Change]) -> None:
-    """Store the new bodies and clear their embeddings. Doesn't commit."""
+def update_bodies(conn, found: Iterable[Change]) -> list[int]:
+    """Store the new bodies and clear their embeddings. Doesn't commit.
+
+    Returns the ids skipped because their body changed since it was read.
+    """
+    skipped = []
     with conn.cursor() as cur:
-        cur.executemany(UPDATE_SQL, [(new, cid) for cid, _old, new in found])
+        for cid, old, new in found:
+            cur.execute(UPDATE_SQL, (new, cid, old))
+            if cur.rowcount == 0:
+                skipped.append(cid)
+    return skipped
 
 
 def changes(
@@ -61,14 +73,17 @@ def changes(
 
 def resync(
     csv_path: Path, source: str, apply: bool, database_url: str | None = None
-) -> list[Change]:
-    """Find, and with `apply` store, the changed bodies; return them."""
+) -> tuple[list[Change], list[int]]:
+    """Find, and with `apply` store, the changed bodies.
+
+    Returns the changes and the ids skipped because another writer changed
+    them in between.
+    """
     fresh = {c.source_id: c.body for c in read_csv(csv_path)}
     with connect(database_url) as conn:  # one transaction: all rows or none
         found = changes(stored_bodies(conn, source), fresh)
-        if apply:
-            update_bodies(conn, found)
-    return found
+        skipped = update_bodies(conn, found) if apply else []
+    return found, skipped
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -84,15 +99,21 @@ def main(argv: list[str] | None = None) -> None:
     )
     args = parser.parse_args(argv)
 
-    found = resync(args.csv_path, args.source, args.apply, DATABASE_URL)
+    found, skipped = resync(args.csv_path, args.source, args.apply, DATABASE_URL)
     for cid, old, new in found[:3]:
         print(f'comment {cid}:\n  before: {old[:120]}\n  after:  {new[:120]}')
     if not args.apply:
         print(f'\n{len(found)} comments would change. Run with --apply to change them.')
     elif found:
         print(
-            f'\nUpdated {len(found)} comments. Now re-embed them: python -m setup.embed'
+            f'\nUpdated {len(found) - len(skipped)} comments. '
+            'Now re-embed them: python -m setup.embed'
         )
+        if skipped:
+            print(
+                f'Skipped {len(skipped)} changed by something else meanwhile: '
+                f'{skipped[:10]}. Run again to check them.'
+            )
     else:
         print('\nNothing to update: every stored comment matches the CSV.')
 

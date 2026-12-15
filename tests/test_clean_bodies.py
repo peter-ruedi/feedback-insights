@@ -40,6 +40,33 @@ def test_text_from_an_older_cleaning_is_corrected_from_the_csv():
     ]
 
 
+class FakeCursor:
+    """Matches an UPDATE only for ids whose body is still `current`."""
+
+    def __init__(self, current):
+        self.current, self.params = current, []
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        return False
+
+    def execute(self, sql, params):
+        _new, cid, old = params
+        self.params.append(params)
+        self.rowcount = int(self.current.get(cid) == old)
+
+
+def test_update_checks_the_body_it_read_and_reports_skips():
+    cur = FakeCursor({11: 'old one', 12: 'changed meanwhile'})
+    conn = type('Conn', (), {'cursor': lambda self: cur})()
+    found = [(11, 'old one', 'new one'), (12, 'old two', 'new two')]
+
+    assert clean_bodies.update_bodies(conn, found) == [12]
+    assert cur.params == [('new one', 11, 'old one'), ('new two', 12, 'old two')]
+
+
 # ---- against a real database ------------------------------------------------------------
 
 URL = os.environ.get('TEST_DATABASE_URL')
@@ -81,3 +108,14 @@ def test_running_twice_changes_only_the_legacy_row_once(conn):
         (12, r'Please open C:\new before continuing.', 'kept vector'),  # untouched
         (13, RAW['1'], 'other source'),  # another dataset: untouched
     ]
+
+
+@needs_db
+def test_a_body_changed_since_it_was_read_is_not_overwritten(conn):
+    found = clean_bodies.changes(clean_bodies.stored_bodies(conn, 'yelp'), FRESH)
+    conn.execute("UPDATE comments SET body = 'newer text' WHERE id = 11")  # meanwhile
+
+    assert clean_bodies.update_bodies(conn, found) == [11]
+    assert conn.execute('SELECT body FROM comments WHERE id = 11').fetchone() == (
+        'newer text',
+    )
