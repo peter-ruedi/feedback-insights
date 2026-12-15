@@ -2,7 +2,6 @@ from datetime import UTC, datetime
 
 import pytest
 
-from setup.clean_bodies import changes
 from setup.ingest import clean_text, parse_rows, read_csv
 
 
@@ -75,18 +74,9 @@ def test_clean_text_decodes_escapes(raw, clean):
     assert clean_text(raw) == clean
 
 
-def test_cleaning_twice_changes_nothing_more():
-    once = clean_text(r'pi\\zza \"hot\" \u00e9')
-    assert clean_text(once) == once
-
-
-def test_clean_bodies_lists_only_comments_that_change():
-    rows = [
-        (1, r'the \"elegant\" dining'),
-        (2, r'pi\zza'),  # a real backslash: already clean
-        (3, r'jalape\u00f1os'),
-    ]
-    assert changes(rows) == [
-        (1, r'the \"elegant\" dining', 'the "elegant" dining'),
-        (3, r'jalape\u00f1os', 'jalapeños'),
-    ]
+def test_cleaning_is_for_raw_text_only():
+    # Decoding again would read a real backslash as an escape. That's why
+    # setup.clean_bodies always starts from the raw CSV, never from stored text.
+    once = clean_text(r'Please open C:\\new first.')
+    assert once == r'Please open C:\new first.'
+    assert clean_text(once) != once

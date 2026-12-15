@@ -41,6 +41,10 @@ def clean_text(text: str) -> str:
     The Yelp data has \\" for quotation marks, \\n for line breaks, \\u00e9 for
     accented letters and \\\\ for a backslash. It's one pass from left to
     right, so \\\\n is a backslash followed by "n", not a line break.
+
+    Only for raw text: cleaning the result again can decode a real backslash
+    (C:\\new becomes "C:", a line break, "ew"). setup.clean_bodies therefore
+    always starts from the raw CSV.
     """
     return ' '.join(_ESCAPE.sub(_unescape, text).split())
 
