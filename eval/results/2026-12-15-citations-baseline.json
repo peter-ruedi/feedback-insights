@@ -6,11 +6,11 @@
     "ids_existing": 627,
     "ids_retrieved": 627,
     "quotes": 211,
-    "quotes_exact": 197,
-    "quotes_normalized": 10,
-    "quotes_missing": 4,
-    "quote_accuracy": 0.981,
-    "answers_without_problems": 24
+    "quotes_exact": 199,
+    "quotes_normalized": 11,
+    "quotes_missing": 1,
+    "quote_accuracy": 0.995,
+    "answers_without_problems": 26
   },
   "answers": [
     {
@@ -183,13 +183,11 @@
       "cited_existing": 20,
       "cited_retrieved": 20,
       "quotes": {
-        "exact": 7,
+        "exact": 8,
         "normalized": 0,
-        "missing": 1
+        "missing": 0
       },
-      "problems": [
-        "quote not found in comment 1265: \"Not kid friendly, no strollers allowed unless you are a guest and the \"elegant\" \""
-      ]
+      "problems": []
     },
     {
       "id": "q12",
@@ -283,8 +281,8 @@
       "cited_existing": 22,
       "cited_retrieved": 22,
       "quotes": {
-        "exact": 7,
-        "normalized": 1,
+        "exact": 6,
+        "normalized": 2,
         "missing": 0
       },
       "problems": []
@@ -379,14 +377,11 @@
       "cited_existing": 40,
       "cited_retrieved": 40,
       "quotes": {
-        "exact": 7,
+        "exact": 9,
         "normalized": 1,
-        "missing": 2
+        "missing": 0
       },
-      "problems": [
-        "quote not found in comment 478: \"Every single time I stop in there is no greeting, no \"how can I help you\"....and\"",
-        "quote not found in comment 1772: \"Even when I pull up to the drive through window I receive a look of disgust, lik\""
-      ]
+      "problems": []
     },
     {
       "id": "q27",

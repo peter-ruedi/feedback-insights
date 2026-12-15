@@ -34,8 +34,8 @@ Retrieval is measured against **25 hand-labeled questions** ([`eval/questions.ya
 | --- | --- | --- |
 | MRR | 0.96 | The first result is relevant on 23 of 25 questions |
 | Precision@10 | 0.79 | About 8 of the top 10 results are relevant |
-| Recall@20 | 0.86 | Share of relevant comments found, out of what fits in the top 20 |
-| R-precision | 0.77 | Relevant comments mostly outrank irrelevant ones |
+| Recall@20 | 0.84 | Share of relevant comments found, out of what fits in the top 20 |
+| R-precision | 0.76 | Relevant comments mostly outrank irrelevant ones |
 | Hit@10 | 1.00 | Every answerable question gets a relevant result in the top 10 |
 
 ```bash
@@ -44,9 +44,28 @@ make eval        # scores search against the labels; details in eval/run_retriev
 
 What it showed:
 
-- **Broad topics are near-perfect; compound or abstract ones are weaker.** Staff, prices and salons score 0.96–0.97 R-precision; "Was the car repair shop honest?" scores 0.44, and "How did the business handle complaints?" 0.56. A single embedding blends two conditions into one direction.
+- **Broad topics are near-perfect; compound or abstract ones are weaker.** Staff and salons score 0.97 R-precision and prices 0.93; "Was the car repair shop honest?" scores 0.44, and "How did the business handle complaints?" 0.57. A single embedding blends two conditions into one direction.
 - **A similarity cut-off can't detect unanswerable questions.** The best match for "drone deliveries" (nothing relevant) scores 0.44, higher than the best match for "Is it too noisy?" (12 relevant comments, 0.42).
-- **Wording changes which comments you get, not their quality.** Two phrasings of "how do staff treat customers?" share only 1 of their top 10 results, yet both score 0.97 R-precision: each surfaces a different subset of the 29 relevant comments.
+- **Wording changes which comments you get, not their quality.** Two phrasings of "how do staff treat customers?" share only 1 of their top 10 results, yet both score 0.97 R-precision: each surfaces a different subset of about 30 relevant comments.
+
+### Citations
+
+Search finding the right comments is half of it; the other half is Claude staying faithful to them. [`eval/collect_answers.py`](eval/collect_answers.py) asks Claude Code every eval question headless (`claude -p`), with only the two feedback tools available, and saves its themes, cited comment IDs and quotes, plus the IDs its searches actually returned. [`eval/check_citations.py`](eval/check_citations.py) then checks each citation against the database.
+
+| Check | Result |
+| --- | --- |
+| Cited comment IDs that exist | 627 / 627 |
+| Cited IDs that Claude's own searches returned | 627 / 627 |
+| Quotes found in the cited comment (complete words, same punctuation) | 210 / 211 |
+
+```bash
+python eval/collect_answers.py --name baseline   # asks Claude; about 10 minutes for 27 questions
+python eval/check_citations.py --name baseline
+```
+
+No invented or unretrieved IDs. The one missing quote is a paraphrase: the review says "10 mins", Claude quoted "10 minutes". The first run flagged three more, and those turned out to be a data bug, not Claude: the dataset stores quotation marks as `\"` and accents as `\u00e9`, so the page showed `the \"elegant\" dining`. I fixed the decoding at ingest, updated and re-embedded the affected comments, and reran the retrieval eval: every metric stayed within 0.02.
+
+The check proves the citations are real, not that the themes are good summaries; that would need a human read or a second model as a grader.
 
 ## Tech stack
 
@@ -154,12 +173,13 @@ Optional: set `ANTHROPIC_API_KEY` in `.env` and `/ask` also returns Claude-writt
 - Retrieval shapes the answer: searching "service" mostly returns complaints, because people describe bad service in more detail. "Most comments are negative" describes the retrieved comments, not the dataset.
 - With MCP, the tool descriptions are the interface: Claude chooses tools by reading their docstrings.
 - Free hosting is a design constraint: memory limits drove the switch to ONNX, and cold starts needed a "waking up" message in the page.
+- Evals find more than model problems: the citation check's misses led to a decoding bug in the data, not to Claude.
 - My first recall@10 averaged only 0.44, but that was the metric, not the search: for questions with more relevant comments than fit in a top 10, even a perfect result scored low (10 of 28 = 0.36). Dividing by what could fit raised the average to 0.82.
 
 ## What's next
 
 - Hybrid search (vectors plus Postgres keyword search) for compound questions, judged by the eval
-- Citation checks: verify that every quote Claude cites really appears in the comment
+- A grader for theme quality: does each quote actually support its theme?
 - Filters by date or rating before the vector search
 - Loading new comments through a background worker
 
