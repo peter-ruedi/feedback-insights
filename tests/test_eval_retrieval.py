@@ -13,6 +13,7 @@ sys.path.insert(0, str(EVAL_DIR))
 _spec = importlib.util.spec_from_file_location(
     'eval_run_retrieval', EVAL_DIR / 'run_retrieval.py'
 )
+assert _spec is not None and _spec.loader is not None
 ev = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(ev)
 
@@ -166,7 +167,7 @@ def test_evaluate_fetches_extra_results_to_make_up_for_unsure_ones():
 def test_evaluate_fetches_deep_enough_for_r_precision():
     # 25 relevant > SEARCH_K (20): R-precision needs the top 25, plus 1 for the unsure one
     relevant = [f'r{i}' for i in range(25)]
-    ranked = ['u'] + relevant
+    ranked = ['u', *relevant]
     requested = []
 
     def search(question, k):

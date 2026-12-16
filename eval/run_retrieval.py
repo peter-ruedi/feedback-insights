@@ -27,6 +27,7 @@ import argparse
 import json
 import sys
 from collections.abc import Callable
+from collections.abc import Set as AbstractSet
 from datetime import datetime
 from pathlib import Path
 from statistics import mean
@@ -44,7 +45,10 @@ def today() -> str:
 
 
 def precision_at(
-    ranked: list[str], relevant: set[str], k: int, ignore: set[str] = frozenset()
+    ranked: list[str],
+    relevant: set[str],
+    k: int,
+    ignore: AbstractSet[str] = frozenset(),
 ) -> float:
     """Share of the top k (after dropping `ignore`d ids) that are relevant."""
     top = [sid for sid in ranked if sid not in ignore][:k]
@@ -52,7 +56,10 @@ def precision_at(
 
 
 def recall_at(
-    ranked: list[str], relevant: set[str], k: int, ignore: set[str] = frozenset()
+    ranked: list[str],
+    relevant: set[str],
+    k: int,
+    ignore: AbstractSet[str] = frozenset(),
 ) -> float:
     """Share of the relevant comments that made the top k, out of the most that
     could: min(k, number relevant). A top 10 holds at most 10 of 28 relevant
@@ -64,7 +71,7 @@ def recall_at(
 
 
 def r_precision(
-    ranked: list[str], relevant: set[str], ignore: set[str] = frozenset()
+    ranked: list[str], relevant: set[str], ignore: AbstractSet[str] = frozenset()
 ) -> float:
     """Precision at R, where R = number of relevant comments: the share of the
     top R that are relevant. 1.0 means every relevant comment outranks every
@@ -75,7 +82,7 @@ def r_precision(
 
 
 def reciprocal_rank(
-    ranked: list[str], relevant: set[str], ignore: set[str] = frozenset()
+    ranked: list[str], relevant: set[str], ignore: AbstractSet[str] = frozenset()
 ) -> float:
     for rank, sid in enumerate((s for s in ranked if s not in ignore), start=1):
         if sid in relevant:

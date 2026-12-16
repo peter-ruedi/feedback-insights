@@ -112,7 +112,7 @@ def create_app(deps_factory=real_deps) -> FastAPI:
                 log.exception('summarize failed')
                 raise HTTPException(
                     status_code=502, detail=f'LLM call failed: {type(exc).__name__}'
-                )
+                ) from exc
 
         usage = {
             **answer.usage,

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable, Iterable, Sequence
+from collections.abc import Callable, Collection, Iterable, Sequence
 
 from ..models.feedback import Comment, DatasetStats, Hit
 
@@ -126,7 +126,9 @@ def save_comments(
 
 
 def fill_missing_embeddings(
-    embed: Callable[[list[str]], Sequence],
+    # Collection, not Sequence: embed_texts returns a numpy array, which has
+    # len() and iteration but is not a Sequence.
+    embed: Callable[[list[str]], Collection],
     batch_size: int = 256,
     database_url: str | None = None,
     on_batch: Callable[[int], None] | None = None,
@@ -150,7 +152,8 @@ def fill_missing_embeddings(
                     f'embed() returned {len(vectors)} vectors for {len(rows)} texts'
                 )
             set_embeddings(
-                conn, [(row_id, vec) for (row_id, _), vec in zip(rows, vectors)]
+                conn,
+                [(row_id, vec) for (row_id, _), vec in zip(rows, vectors, strict=True)],
             )
             conn.commit()
             total += len(rows)

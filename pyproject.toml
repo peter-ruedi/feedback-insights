@@ -16,7 +16,7 @@ dependencies = [
 
 [project.optional-dependencies]
 fetch = ["datasets>=2.19"]
-dev = ["pytest>=8.0", "httpx>=0.27", "ruff>=0.6"]
+dev = ["pytest>=8.0", "httpx>=0.27", "ruff>=0.6", "mypy>=2.5", "types-PyYAML"]
 
 [tool.setuptools.packages.find]
 include = ["feedback_insights*"]
@@ -24,6 +24,25 @@ include = ["feedback_insights*"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]  # so tests can import setup/
+
+[tool.mypy]
+files = ["feedback_insights", "setup", "eval", "tests"]
+
+# Optional or heavy packages: CI doesn't install them, and datasets ships no
+# types. Without this, mypy fails on the import instead of treating it as Any.
+[[tool.mypy.overrides]]
+module = ["datasets.*", "fastembed.*"]
+ignore_missing_imports = true
+
+[tool.ruff.lint]
+# Ruff's defaults (E4, E7, E9, F) plus import order, likely bugs, outdated
+# syntax, simplifications and ruff's own checks.
+extend-select = ["I", "B", "UP", "SIM", "C4", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+# Normalizes curly quotes, dashes and no-break spaces, so the "ambiguous"
+# characters are the point.
+"eval/check_citations.py" = ["RUF001"]
 
 [tool.ruff.format]
 quote-style = "single"

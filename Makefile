@@ -7,7 +7,18 @@ PYTHON ?= $(if $(wildcard $(VENV)/bin/python),$(VENV)/bin/python,python)
 # to tag requests with the AI agent running the process. Model downloads still work.
 export HF_HUB_DISABLE_TELEMETRY := 1
 
-.PHONY: api dev test lint format embed eval
+.PHONY: check api dev test lint typecheck format embed eval
+
+# Run before committing: formats the code, then everything CI checks
+# (lint, type checks, tests). Stops at the first failure. Tests need the
+# database running (docker compose up -d).
+# Separate steps, not prerequisites, so `make -j` can't run format and lint
+# at the same time.
+check:
+	@$(MAKE) --no-print-directory format
+	@$(MAKE) --no-print-directory lint
+	@$(MAKE) --no-print-directory typecheck
+	@$(MAKE) --no-print-directory test
 
 api:
 	$(PYTHON) -m uvicorn feedback_insights.api:app --reload --port 8001
@@ -26,6 +37,11 @@ lint:
 	$(PYTHON) -m ruff check .
 	$(PYTHON) -m ruff format --check .
 	cd web && ./node_modules/.bin/prettier --check . && npm run lint
+
+# Type checks only; CI runs the same checks. Run before pushing.
+typecheck:
+	$(PYTHON) -m mypy
+	cd web && ./node_modules/.bin/tsc -b
 
 # Fix what can be fixed automatically: lint autofixes, then formatting.
 format:

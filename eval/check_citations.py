@@ -246,7 +246,7 @@ def fetch_bodies(ids: list[int]) -> dict[int, str]:
     # the connection to dict rows.
     with connect() as conn, conn.cursor(row_factory=tuple_row) as cur:
         cur.execute('SELECT id, body FROM comments WHERE id = ANY(%s)', (ids,))
-        return {comment_id: body for comment_id, body in cur.fetchall()}
+        return dict(cur.fetchall())
 
 
 def check_all(

@@ -111,7 +111,9 @@ def summarize(
     )
     latency_ms = round((time.perf_counter() - start) * 1000)
 
-    tool_input = next((b.input for b in response.content if b.type == 'tool_use'), {})
+    tool_input: dict = next(
+        (b.input for b in response.content if b.type == 'tool_use'), {}
+    )
     themes, note = parse_tool_input(tool_input, hits)
     usage = {
         'model': model,

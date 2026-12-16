@@ -10,6 +10,7 @@ pytest.importorskip('yaml')
 _spec = importlib.util.spec_from_file_location(
     'eval_label', Path(__file__).resolve().parent.parent / 'eval' / 'label.py'
 )
+assert _spec is not None and _spec.loader is not None
 label = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(label)
 
